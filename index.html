@@ -796,7 +796,8 @@ function home(){
     <button class="unit" id="cheat"><span class="ic">📒</span><span><span class="nm">Cheat sheet</span><span class="meta" style="display:block">All the key terms with examples</span></span><span class="pct">›</span></button>
   </section>
   <footer>Every answer comes from the 6th Grade Pre-Comp Study Guide answer key. Item numbers match the paper guide.<br>
-    Progress saves on this device. <button class="linkbtn" id="reset">Reset progress</button></footer>`;
+    Progress saves on this device. <button class="linkbtn" id="reset">Reset progress</button><br><br>
+    <a class="linkbtn" href="https://monicalkwasny-creator.github.io/biology-precomp/">🧬 Go to the Biology study site</a></footer>`;
   const box = document.getElementById('units');
   UNITS.forEach(u => {
     const list = Q.filter(q => q.u === u.id), mm = mastered(list), best = S.best[u.id];
