@@ -1184,7 +1184,8 @@ document.addEventListener('keydown', e => {
   const n = parseInt(e.key, 10); if (n >= 1 && n <= 9) { const bs = document.querySelectorAll('#ch .ch'); if (bs[n - 1] && !bs[n - 1].disabled) bs[n - 1].click(); }
 });
 
-home();
+/* direct links: #flashcards and #scoreboard open those screens */
+if (location.hash === '#flashcards') flashHome(); else if (location.hash === '#scoreboard') board(); else home();
 </script>
 </body>
 </html>
