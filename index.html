@@ -1,0 +1,990 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>English Pre-Comp Study</title>
+<meta name="description" content="6th grade English Pre-Comprehensive Exam study quiz. Self-grading, straight from the answer key.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Karla:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --chalkboard:#2B3D34; --chalkboard-soft:#3A4F44; --paper:#FAF6EC; --card:#FFFFFF; --rule:#DED2B8;
+  --ink:#26241E; --ink-soft:#6B6656; --yellow:#B07A12; --yellow-bg:#FBEBC7; --yellow-line:#E3A93B;
+  --red:#A83F32; --red-bg:#F6DFDA; --pin:#4C5F8F; --pin-bg:#E4E8F3; --good:#2F7A4F; --good-bg:#DDF0E3;
+  --hlA:#FFE27A; --hlB:#9EE7F0; --shadow:rgba(38,36,30,.10); --chalk-ink:#F2ECDD;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --chalkboard:#17221C; --chalkboard-soft:#223129; --paper:#1B2620; --card:#233028; --rule:#3C4A40;
+    --ink:#EFE9D8; --ink-soft:#A9B0A4; --yellow:#F0C15C; --yellow-bg:#3A3320; --yellow-line:#D9A93F;
+    --red:#E08672; --red-bg:#3D2723; --pin:#A9B7DD; --pin-bg:#2A3247; --good:#7FD3A0; --good-bg:#1F3A2A;
+    --hlA:#E9C94F; --hlB:#6FCFDB; --shadow:rgba(0,0,0,.35);
+  }
+}
+:root[data-theme="dark"]{
+  --chalkboard:#17221C; --chalkboard-soft:#223129; --paper:#1B2620; --card:#233028; --rule:#3C4A40;
+  --ink:#EFE9D8; --ink-soft:#A9B0A4; --yellow:#F0C15C; --yellow-bg:#3A3320; --yellow-line:#D9A93F;
+  --red:#E08672; --red-bg:#3D2723; --pin:#A9B7DD; --pin-bg:#2A3247; --good:#7FD3A0; --good-bg:#1F3A2A;
+  --hlA:#E9C94F; --hlB:#6FCFDB; --shadow:rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'Karla',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-weight:500;line-height:1.45}
+button{font:inherit;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:720px;margin:0 auto;padding-bottom:40px}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.kalam{font-family:'Kalam',cursive}
+
+/* hero */
+.hero{background:var(--chalkboard);color:var(--chalk-ink);padding:22px 20px 40px;border-radius:0 0 22px 22px}
+.hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.hero h1{font-family:'Kalam',cursive;font-weight:700;font-size:2.1rem;line-height:1.05;margin:0}
+.hero .sub{color:#C9CFC5;font-size:.92rem;margin-top:6px}
+.iconbtn{flex:0 0 auto;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:var(--chalk-ink);border-radius:999px;padding:7px 12px;font-size:.82rem;font-weight:700;cursor:pointer;white-space:nowrap}
+.statrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.badge{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:.82rem;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.1);color:var(--chalk-ink)}
+.badge.hot{background:var(--yellow-line);color:#1d2a23}
+.bigbar{height:12px;background:rgba(255,255,255,.14);border-radius:99px;overflow:hidden;margin-top:12px}
+.bigbar i{display:block;height:100%;background:var(--yellow-line);border-radius:99px;transition:width .4s}
+.bartext{font-size:.8rem;color:#C9CFC5;margin-top:5px}
+
+.actions{margin:-24px 16px 0;display:grid;grid-template-columns:1fr 1fr;gap:10px;position:relative}
+.bigbtn{border:none;border-radius:16px;padding:14px;cursor:pointer;text-align:left;box-shadow:0 6px 18px var(--shadow);display:flex;flex-direction:column;gap:3px;min-height:78px;color:var(--ink)}
+.bigbtn b{font-weight:800;font-size:1.05rem}
+.bigbtn small{font-weight:600;font-size:.8rem;color:var(--ink-soft)}
+.bigbtn.mix{background:var(--yellow-bg);border:1px solid var(--yellow-line)}
+.bigbtn.miss{background:var(--card);border:1px solid var(--rule)}
+.bigbtn:disabled{opacity:.55;cursor:default}
+.bigbtn:not(:disabled):active{transform:scale(.98)}
+
+section{padding:24px 16px 0}
+h2{font-family:'Kalam',cursive;font-weight:700;font-size:1.3rem;margin:0 0 10px}
+.unit{display:grid;grid-template-columns:42px 1fr auto;gap:12px;align-items:center;width:100%;text-align:left;color:var(--ink);background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:12px 14px;margin-bottom:8px;cursor:pointer}
+.unit:hover{border-color:var(--yellow-line)}
+.unit .ic{font-size:1.6rem;text-align:center}
+.unit .nm{font-weight:800;font-size:1rem;line-height:1.2}
+.unit .meta{font-size:.78rem;color:var(--ink-soft);margin-top:2px}
+.ubar{height:6px;background:var(--rule);border-radius:99px;margin-top:7px;overflow:hidden}
+.ubar i{display:block;height:100%;background:var(--good);border-radius:99px}
+.unit .pct{font-family:'JetBrains Mono',monospace;font-weight:600;font-size:.85rem;color:var(--ink-soft);text-align:right}
+.unit .pct.top{color:var(--good)}
+footer{margin:28px 16px 0;padding-top:14px;border-top:1px dashed var(--rule);font-size:.78rem;color:var(--ink-soft)}
+.linkbtn{background:none;border:none;color:var(--ink-soft);text-decoration:underline;cursor:pointer;padding:0;font-size:.78rem}
+
+/* quiz */
+.qtop{position:sticky;top:0;z-index:5;background:var(--chalkboard);color:var(--chalk-ink);padding:10px 14px;display:flex;align-items:center;gap:10px}
+.qtop .x{border:none;background:rgba(255,255,255,.1);color:var(--chalk-ink);width:38px;height:38px;border-radius:50%;font-size:1.1rem;cursor:pointer;flex:0 0 auto}
+.qtop .prog{flex:1;height:10px;background:rgba(255,255,255,.14);border-radius:99px;overflow:hidden}
+.qtop .prog i{display:block;height:100%;background:var(--yellow-line);transition:width .3s}
+.qtop .count{font-family:'JetBrains Mono',monospace;font-size:.82rem;white-space:nowrap}
+.qtop .streak{font-weight:800;font-size:.85rem;white-space:nowrap;min-width:44px;text-align:right}
+.card{margin:16px;background:var(--card);border:1px solid var(--rule);border-radius:18px;padding:18px;box-shadow:0 6px 18px var(--shadow)}
+.label{font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--yellow)}
+.prompt{font-family:'Kalam',cursive;font-weight:700;font-size:1.4rem;line-height:1.25;margin:6px 0 12px;text-wrap:balance}
+.defbox{font-size:1.12rem;font-weight:700;background:var(--yellow-bg);border:1px solid var(--yellow-line);border-radius:12px;padding:12px 14px;margin-bottom:14px}
+.sentence{font-size:1.15rem;line-height:1.95;background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:10px 12px;margin-bottom:12px}
+.sentence.quote{font-size:1.02rem;line-height:1.6;font-style:italic}
+.tk{display:inline;border-radius:7px;padding:2px 3px;color:inherit}
+button.tk{display:inline-block;border:2px solid transparent;background:transparent;color:var(--ink);padding:0 5px;margin:1px 0;border-radius:8px;cursor:pointer;font-size:1.12rem;line-height:1.7}
+button.tk:hover{background:var(--yellow-bg)}
+.tk.sel{background:var(--chalkboard) !important;color:var(--chalk-ink) !important}
+.tk.focus{font-weight:800;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px;text-decoration-color:var(--yellow-line)}
+.tk.hlA{background:var(--hlA);color:#26241E}
+.tk.hlB{background:var(--hlB);color:#26241E}
+.tk.right{box-shadow:0 0 0 2px var(--good)}
+.tk.missed{box-shadow:0 0 0 2px var(--red);}
+.tk.wrong{background:var(--red-bg);color:var(--red);text-decoration:line-through}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:.8rem;color:var(--ink-soft);margin:-4px 0 12px}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{width:14px;height:14px;border-radius:4px;display:inline-block}
+.steptext{font-size:.85rem;color:var(--ink-soft);margin:0 0 10px}
+.choices{display:grid;gap:10px}
+.choices.grid{grid-template-columns:1fr 1fr}
+.ch{font-weight:700;font-size:1.02rem;text-align:left;min-height:54px;padding:12px 14px;border-radius:14px;border:2px solid var(--rule);background:var(--card);color:var(--ink);cursor:pointer;display:flex;gap:10px;align-items:center;line-height:1.3}
+.ch:hover:not(:disabled){border-color:var(--yellow-line);background:var(--yellow-bg)}
+.ch .ltr{font-family:'JetBrains Mono',monospace;font-size:.78rem;width:26px;height:26px;border-radius:50%;background:var(--paper);border:1px solid var(--rule);display:grid;place-items:center;flex:0 0 auto}
+.ch.on{border-color:var(--pin);background:var(--pin-bg)}
+.ch.right{border-color:var(--good);background:var(--good-bg)}
+.ch.wrong{border-color:var(--red);background:var(--red-bg)}
+.ch.dim{opacity:.45}
+.ch:disabled{cursor:default}
+.passage{margin-bottom:12px}
+.passage summary{cursor:pointer;font-weight:800;font-size:.9rem;color:var(--pin);padding:6px 0}
+.passage div{font-size:.98rem;line-height:1.6;background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:12px 14px;max-height:46vh;overflow:auto}
+.passage div p{margin:0 0 10px}
+.fb{margin-top:14px;border-radius:14px;padding:12px 14px;border:1px solid}
+.fb.ok{background:var(--good-bg);border-color:var(--good)}
+.fb.no{background:var(--red-bg);border-color:var(--red)}
+.fb .ttl{font-family:'Kalam',cursive;font-weight:700;font-size:1.35rem;line-height:1.2}
+.fb p{margin:6px 0 0}
+.fb .hint{font-size:.93rem;color:var(--ink-soft)}
+.fb .knote{font-size:.86rem;margin-top:10px;padding:8px 10px;border-radius:10px;background:var(--card);border:1px dashed var(--rule)}
+.minifb{margin-top:12px;font-size:.95rem;border-radius:12px;padding:10px 12px;border:1px solid}
+.minifb.ok{background:var(--good-bg);border-color:var(--good)}
+.minifb.no{background:var(--red-bg);border-color:var(--red)}
+.nextbar{position:sticky;bottom:0;padding:10px 16px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(to bottom,transparent,var(--paper) 35%)}
+.next{width:100%;border:none;border-radius:16px;padding:16px;font-weight:800;font-size:1.1rem;background:var(--chalkboard);color:var(--chalk-ink);cursor:pointer}
+.next.go{background:var(--yellow-line);color:#1d2a23}
+.next:disabled{opacity:.45;cursor:default}
+.toast{position:fixed;top:66px;left:50%;transform:translateX(-50%);background:var(--yellow-line);color:#1d2a23;font-weight:800;padding:9px 18px;border-radius:999px;box-shadow:0 8px 24px var(--shadow);z-index:20;animation:pop 1.8s ease forwards;white-space:nowrap}
+@keyframes pop{0%{opacity:0;transform:translate(-50%,-8px) scale(.9)}12%{opacity:1;transform:translate(-50%,0) scale(1.04)}20%{transform:translate(-50%,0) scale(1)}80%{opacity:1}100%{opacity:0}}
+
+/* results */
+.result{text-align:center;padding:30px 20px 10px}
+.result .big{font-size:4rem;line-height:1}
+.result .score{font-family:'Kalam',cursive;font-weight:700;font-size:2.2rem;margin-top:8px}
+.result .msg{font-size:1.1rem;color:var(--ink-soft);margin-top:4px}
+.btncol{display:grid;gap:10px;margin:22px 16px 0}
+
+/* cheat sheet */
+.search{width:100%;font:inherit;font-size:1rem;padding:12px 14px;border-radius:12px;border:1px solid var(--rule);background:var(--card);color:var(--ink);margin-bottom:12px}
+.term{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:12px 14px;margin-bottom:8px}
+.term b{font-size:1rem}
+.term p{margin:4px 0 0;font-size:.95rem}
+.term .ex{color:var(--ink-soft);font-style:italic;font-size:.9rem}
+
+.confetti{position:fixed;top:-20px;width:10px;height:14px;border-radius:2px;z-index:30;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@media (prefers-reduced-motion:reduce){.confetti{display:none}.toast{animation:none}}
+@media (max-width:420px){.hero h1{font-size:1.8rem}.actions{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+
+<script>
+/* =====================================================================
+   DATA. Every answer comes from the 6th Grade Pre-Comprehensive Exam
+   Study Guide Answer Key. Item numbers match the study guide.
+   Markup in sentences: [ ] = yellow set (A), { } = blue set (B).
+   ===================================================================== */
+
+const UNITS = [
+  {id:'nouns',  name:'Nouns & Prepositions',            icon:'📦', sec:'Parts A and B'},
+  {id:'subj',   name:'Subjects & Predicates',           icon:'🎯', sec:'Parts C, D, F'},
+  {id:'clause', name:'Conjunctions & Clauses',          icon:'🔗', sec:'Parts G and H'},
+  {id:'sent',   name:'Sentence Types',                  icon:'🧱', sec:'Parts I, U, V'},
+  {id:'obj',    name:'Direct & Indirect Objects',       icon:'🎁', sec:'Parts J and K'},
+  {id:'verbs',  name:'Verbs',                           icon:'⚡', sec:'Parts L and M'},
+  {id:'mods',   name:'Adverbs & Adjectives',            icon:'🎨', sec:'Parts N and O'},
+  {id:'pron',   name:'Pronouns',                        icon:'👉', sec:'Parts P, Q, R'},
+  {id:'app',    name:'Predicates, Appositives & Commas', icon:'✏️', sec:'Parts S, T, W'},
+  {id:'fig',    name:'Figurative Language',             icon:'🌶️', sec:'Part X (ISHAMPOO)'},
+  {id:'story',  name:'Story Elements & Plot',           icon:'📈', sec:'Parts Y, Z, AA'},
+  {id:'char',   name:'Characters, Genres & POV',        icon:'🎭', sec:'Parts BB, CC, DD, EE'},
+  {id:'read',   name:'Reading: Of Mice and Men',        icon:'📖', sec:'Section 3'},
+  {id:'terms',  name:'Key Terms Flashcards',            icon:'🃏', sec:'Section 4'}
+];
+
+const CAT = {
+  STRUCT:{p:'What type of sentence is this?', o:['Simple','Compound','Complex','Compound-Complex'], h:{
+    'Simple':'1 independent clause. That\'s it.',
+    'Compound':'2 or more independent clauses joined by FANBOYS or a semicolon.',
+    'Complex':'1 independent clause plus 1 or more dependent clauses.',
+    'Compound-Complex':'2 or more independent clauses plus at least 1 dependent clause.'}},
+  PURPOSE:{p:'What kind of sentence is this?', o:['Declarative','Interrogative','Exclamatory','Imperative'], h:{
+    'Declarative':'states a fact or info.',
+    'Interrogative':'asks a question.',
+    'Exclamatory':'shows strong emotion!',
+    'Imperative':'gives a command or an order.'}},
+  VERB:{p:'What type of verb is the bold word?', o:['Action','Linking','Helping'], h:{
+    'Action':'something you DO (sprint, paint).',
+    'Linking':'connects the subject to a word that describes or renames it. Test: swap in "is" or "was."',
+    'Helping':'helps the main verb (have, been, were, did). Also called auxiliary.'}},
+  TI:{p:'Is the action verb transitive or intransitive?', o:['Transitive','Intransitive'], h:{
+    'Transitive':'the action goes to a direct object. Ask "verb WHAT?" If there\'s an answer, it\'s transitive.',
+    'Intransitive':'no direct object. Ask "verb WHAT?" No answer means intransitive.'}},
+  CSCP:{p:'Compound subject or compound predicate?', o:['Compound Subject','Compound Predicate'], h:{
+    'Compound Subject':'2 or more subjects sharing one verb (The cat and the dog slept).',
+    'Compound Predicate':'one subject doing 2 or more verbs (She sang and danced).'}},
+  ADV:{p:'What type of adverb is the bold word?', o:['Time','Place','Manner','Degree','Frequency','Negation'], h:{
+    'Time':'tells WHEN.','Place':'tells WHERE.','Manner':'tells HOW.',
+    'Degree':'tells HOW MUCH (very, extremely).','Frequency':'tells HOW OFTEN (always, never).','Negation':'says NO or NOT.'}},
+  ADJ:{p:'What type of adjective is the bold word?', o:['Descriptive','Comparative','Superlative','Demonstrative','Interrogative'], h:{
+    'Descriptive':'describes what something is like (bright, old).',
+    'Comparative':'compares 2 things (bigger, more interesting).',
+    'Superlative':'the most out of 3 or more (biggest, best).',
+    'Demonstrative':'points to something (this, that, these, those).',
+    'Interrogative':'asks about a noun (which, what, whose).'}},
+  SO:{p:'Is the bold pronoun subjective or objective?', o:['Subjective','Objective'], h:{
+    'Subjective':'DOES the action: I, he, she, we, they.',
+    'Objective':'RECEIVES the action: me, him, her, us, them.'}},
+  PRON:{p:'What type of pronoun is the bold word?', o:['Personal','Interrogative','Demonstrative','Indefinite'], h:{
+    'Personal':'a specific person or thing (I, she, they, him).',
+    'Interrogative':'asks a question (who, what, which).',
+    'Demonstrative':'points (this, that, these, those).',
+    'Indefinite':'nobody specific (everyone, somebody, anyone).'}},
+  PNPA:{p:'Predicate nominative or predicate adjective?', o:['Predicate Nominative','Predicate Adjective'], h:{
+    'Predicate Nominative':'a NOUN after a linking verb that renames the subject (She is a doctor).',
+    'Predicate Adjective':'an ADJECTIVE after a linking verb that describes the subject (The flowers are beautiful).'}},
+  EN:{p:'Is the appositive essential or nonessential?', o:['Essential','Nonessential'], h:{
+    'Essential':'you NEED it to know which one. No commas.',
+    'Nonessential':'extra info. Commas around it, and the sentence still works without it.'}},
+  FIG:{p:'What type of figurative language is this?', o:['Idiom','Simile','Hyperbole','Alliteration','Metaphor','Personification','Onomatopoeia','Oxymoron'], h:{
+    'Idiom':'a saying that doesn\'t mean what the words say (break a leg).',
+    'Simile':'compares using LIKE or AS.',
+    'Hyperbole':'a huge exaggeration.',
+    'Alliteration':'the same starting sound over and over (silly snakes slither).',
+    'Metaphor':'says one thing IS another. No like or as.',
+    'Personification':'gives human actions to something that isn\'t human.',
+    'Onomatopoeia':'a sound word (bang, buzz, boom).',
+    'Oxymoron':'two opposite words smashed together (jumbo shrimp).'}},
+  CHAR:{p:'What type of characterization is this?', o:['Direct','Indirect'], h:{
+    'Direct':'the author just TELLS you the trait (She was kind).',
+    'Indirect':'you figure out the trait from STEAL clues: Says, Thinks, Effect on others, Actions, Looks.'}},
+  POV:{p:'Which point of view is this?', o:['1st Person','2nd Person','3rd Person Limited','3rd Person Objective','3rd Person Omniscient'], h:{
+    '1st Person':'the narrator says I or me.',
+    '2nd Person':'the narrator talks to YOU.',
+    '3rd Person Limited':'he or she, and we only get inside ONE character\'s head.',
+    '3rd Person Objective':'he or she, like a camera. Nobody\'s thoughts or feelings.',
+    '3rd Person Omniscient':'he or she, and the narrator knows EVERYONE\'s thoughts and feelings.'}}
+};
+
+const PASSAGE = [
+  'A few miles south of Soledad, the Salinas River drops in close to the hillside bank and runs deep and green. The water is warm too, for it has slipped twinkling over the yellow sands in the sunlight before reaching the narrow pool. On the sandy bank under the trees, the leaves lie deep and so crisp that a lizard makes a great skittering if he runs among them. Rabbits come out of the brush to sit on the sand in the evening, and the damp flats are covered with the tracks of ‘coons, and with the spread pads of dogs from the ranches, and with the split-wedge tracks of deer that come to drink in the dark.',
+  'A path through the willows and among the sycamores, a path beaten hard by boys coming down from the ranches to swim in the deep pool, and beaten hard by tramps who come wearily down from the highway in the evening to jungle-up near water.',
+  'There is a power in the evening stillness. A heron stands in the shallows, motionless and waiting. Another heron flies low over the water, wings beating softly in the golden light. A far rush of wind rises, and the leaves turn up their silver sides, the wind dies, and the clearing settles into a tranquil quiet.',
+  '<i>Of Mice and Men</i> by John Steinbeck (Chapter One)'
+];
+
+const TERMS = [
+  ['Prepositional Phrase','A preposition, its object, and any words describing the object. Works like an adjective or adverb.','The book on the table belongs to Sarah.'],
+  ['Appositive Phrase','A noun phrase that renames or explains the noun right next to it.','My friend, a talented artist, painted that mural.'],
+  ['Subject','The noun or pronoun that does the action, or that the sentence is about. Answers who or what.','The cat chased the mouse.'],
+  ['Transitive Verb','An ACTION verb that needs a direct object.','She bought a new car.'],
+  ['Intransitive Verb','An ACTION verb with no direct object.','He slept peacefully.'],
+  ['Linking Verb','Connects the subject to a word that renames or describes it. A state of being, not an action.','She is a doctor.'],
+  ['Auxiliary (Helping) Verb','Helps another verb form its tense or mood.','She has been studying for hours.'],
+  ['Predicate Adjective','An adjective after a linking verb that describes the subject.','The flowers are beautiful.'],
+  ['Predicate Nominative','A noun or pronoun after a linking verb that renames the subject.','My sister is a doctor.'],
+  ['Direct Object','The noun that receives the action of a transitive verb.','She baked a cake.'],
+  ['Indirect Object','Tells to whom or for whom the action is done. Comes before the direct object.','She gave her friend a gift.'],
+  ['Adverb','Describes a verb, adjective, or another adverb. Answers how, when, where, how often, or how much.','She sings beautifully.'],
+  ['Adverb of Place','Tells where something happens.','He looked everywhere for his keys.'],
+  ['Adverb of Time','Tells when something happens.','She arrived yesterday.'],
+  ['Adverb of Manner','Tells how something is done.','He ran quickly to catch the bus.'],
+  ['Adverb of Frequency','Tells how often something happens.','She always arrives early for meetings.'],
+  ['Adverb of Negation','Says no or not.','He never misses his morning jog.'],
+  ['Adverb of Degree','Tells how much or to what extent.','She was very tired after the long journey.'],
+  ['Pronoun','A word that takes the place of a noun.','She is going to the store.'],
+  ['Demonstrative Pronoun','Points to a specific noun: this, that, these, those.','This is my favorite book.'],
+  ['Personal Pronoun','Refers to specific people or things.','He is my brother.'],
+  ['Subjective Pronoun','Acts as the subject and does the action.','They are playing basketball.'],
+  ['Possessive Pronoun','Shows ownership. No apostrophe needed.','That book is mine.'],
+  ['Objective Pronoun','The object of a verb or preposition.','She gave it to me.'],
+  ['Interrogative Pronoun','Asks a question: who, whom, whose, which, what.','Who is coming to the party?'],
+  ['Indefinite Pronoun','Doesn\'t name anyone specific: anyone, everyone, someone, none, all, each.','Everybody wants to be happy.'],
+  ['Reflexive Pronoun','Ends in self or selves and points back to the subject.','She hurt herself.'],
+  ['Intensive Pronoun','Looks like a reflexive pronoun but just adds emphasis.','I myself will handle the situation.'],
+  ['Independent Clause','Has a subject and verb and is a complete thought. Can stand alone.','She walked to the store.'],
+  ['Dependent Clause','Has a subject and verb but is NOT a complete thought. Often starts with a subordinating conjunction.','Because it was raining,'],
+  ['Subordinating Conjunction','Connects a dependent clause to an independent clause (because, after, if, when, although).','After he finished his homework, he went to bed.'],
+  ['Coordinating Conjunction','Joins equal parts. FANBOYS: for, and, nor, but, or, yet, so.','She wanted to go for a walk, but it started raining.'],
+  ['Correlative Conjunction','Pairs that work together: either/or, neither/nor, both/and, not only/but also.','Either you come with me, or you stay here.'],
+  ['Simple Sentence','One independent clause.','She reads books.'],
+  ['Compound Sentence','Two or more independent clauses joined by a coordinating conjunction or a semicolon.','She reads books, and he watches movies.'],
+  ['Complex Sentence','One independent clause plus at least one dependent clause.','She reads books while he watches movies.'],
+  ['Compound-Complex Sentence','Two or more independent clauses plus at least one dependent clause.','She reads books while he watches movies, but she prefers reading.'],
+  ['Compound Subject','Two or more subjects sharing the same verb.','John and Mary went to the store.'],
+  ['Compound Predicate','Two or more verbs sharing the same subject.','She sang and danced at the party.']
+];
+
+/* ---------- question builders ---------- */
+const Q = [];
+function add(u, o){ o.u = u; o.id = u + '-' + (o.n || o.term || Q.length); Q.push(o); }
+function C(u, n, s, cat, a, why, x){ add(u, Object.assign({n, s, steps:[{k:'cat', cat, a}], why}, x || {})); }
+function T(u, n, s, steps, why, x){ add(u, Object.assign({n, s, steps, why}, x || {})); }
+function M(u, n, q, c, a, why, no, x){ add(u, Object.assign({n, q, steps:[{k:'mc', c, a, no}], why}, x || {})); }
+function D(u, pairs, q){ pairs.forEach(([term, def, n]) => add(u, {n, term, q: q || 'Which term matches this definition?', d: def, steps:[{k:'def', term, pool: pairs}], why: '<b>' + term + '</b>: ' + def })); }
+
+const PREP = [{k:'tap', set:'A', p:'Tap every PREPOSITION.', lab:'Preposition'}, {k:'tap', set:'B', p:'Now tap every OBJECT of a preposition.', lab:'Object of preposition', labs:'Objects of the prepositions'}];
+const SIMPLE = [{k:'tap', set:'A', p:'Tap the SIMPLE SUBJECT.', lab:'Simple subject'}, {k:'tap', set:'B', p:'Now tap the SIMPLE PREDICATE (the verb).', lab:'Simple predicate'}];
+const COMPLETE = [{k:'tap', set:'A', last:true, p:'Tap the LAST word of the complete subject.', lab:'Complete subject', lab2:'Complete predicate'}];
+const CLAUSE = [{k:'part', ans:'B', p:'Which part is the DEPENDENT clause?', lab:'Independent clause', lab2:'Dependent clause'}];
+const CONJ = [{k:'tap', set:'A', p:'Tap the coordinating conjunction.', lab:'Coordinating conjunction'}];
+const DOBJ = [{k:'tap', set:'A', p:'Tap the DIRECT object (what gets the action).', lab:'Direct object'}];
+const IOBJ = [{k:'tap', set:'A', p:'Tap the INDIRECT object (who gets it).', lab:'Indirect object'}];
+const ANTE = [{k:'tap', set:'A', p:'Tap every PERSONAL PRONOUN.', lab:'Personal pronoun'}, {k:'tap', set:'B', p:'Now tap the ANTECEDENT (the noun the pronouns point back to).', lab:'Antecedent'}];
+const APPO_TAP = {k:'tap', set:'A', p:'Tap the words in the APPOSITIVE.', lab:'Appositive'};
+const APPO = a => [APPO_TAP, {k:'cat', cat:'EN', a}];
+
+/* ---------- Unit: Nouns & Prepositions (A, B) ---------- */
+D('nouns', [
+  ['Plural Noun', 'More than one person, place, thing, or idea. Example: dogs, kids.'],
+  ['Concrete Noun', 'A person, place, or thing you can physically see, touch, smell, taste, or hear. Example: pizza.'],
+  ['Compound Noun', 'A noun made of more than one word. Example: basketball, ice cream.'],
+  ['Proper Noun', 'A specific person, place, thing, or brand name. Example: Arizona, Nike.'],
+  ['Abstract Noun', 'An idea that is NOT something you can physically see. Example: courage.'],
+  ['Common Noun', 'A general person, place, or thing. Example: city, teacher.']
+], 'Which kind of noun is this?');
+T('nouns', 1, '[Beneath] the towering {canopy} [of] ancient {trees,} the hikers paused [for] a {moment} [of] {silence.}', PREP, 'Each object is the noun its preposition points to.');
+T('nouns', 2, '[With] great {determination,} the artist painted a mural [on] the {side} [of] the crumbling brick {building,} [despite] the {objections} [from] the town {council.}', PREP, 'Sneaky one: "despite" is a preposition too.');
+T('nouns', 3, '[During] the final {moments} [of] the {game,} the crowd erupted [into] {cheers} [of] {excitement.}', PREP, '"During" is a time preposition. Its object is "moments."');
+T('nouns', 4, 'After the storm passed, the children ran [toward] the {meadow} [at] the {edge} [of] the {forest} to chase fireflies [under] the pale {moonlight.}', PREP, 'Trap alert: "After" is NOT a preposition here. It starts a clause (After the storm passed), so it works as a conjunction.');
+T('nouns', 5, '[Along] the winding {path} [through] the {mountains,} the explorers discovered traces [of] ancient {civilizations} [near] the {ruins} [of] a forgotten {temple.}', PREP, 'Five prepositions in one sentence. That\'s a lot of directions.');
+
+/* ---------- Unit: Subjects & Predicates (C, D, F) ---------- */
+T('subj', 6, 'The loud, screeching [sound] of the brakes {startled} everyone in the car.', SIMPLE, 'The SOUND startled everyone. "Brakes" is stuck inside "of the brakes," and the subject is never inside a prepositional phrase.');
+T('subj', 7, 'Beneath the bridge, the stray [dog] {barked} at passing cars all night.', SIMPLE, '"Bridge" is inside "beneath the bridge." The dog is the one barking.');
+T('subj', 8, 'The glowing [embers] in the firepit {flickered} softly as the wind picked up.', SIMPLE, 'The EMBERS flickered. "Firepit" hides in "in the firepit."');
+T('subj', 9, 'A [pile] of freshly washed clothes {sat} in the corner of the room.', SIMPLE, 'The PILE sat. "Clothes" is inside "of freshly washed clothes."');
+T('subj', 10, 'During the performance, the talented [pianist] {captivated} the audience.', SIMPLE, 'Who captivated? The pianist. "Talented" just describes them.');
+T('subj', 11, 'A small [mouse] {scurries} past the sleeping cat.', SIMPLE, 'The mouse scurries. The cat is just chilling in a prepositional phrase.');
+T('subj', 12, 'Lurking in the shadows, the town [statue] {casts} a scary shadow at night.', SIMPLE, '"Lurking" just describes the statue. The real verb is "casts."');
+T('subj', 13, '[Anne] {ran} outside to play in the rain.', SIMPLE, 'Anne ran. "To play" is not the main verb.');
+T('subj', 14, '[The group of students from the nearby school] {volunteered at the animal shelter.}', COMPLETE, 'Complete subject = everything before the verb "volunteered."');
+T('subj', 15, '[The tall, swaying trees along the riverbank] {created a peaceful atmosphere.}', COMPLETE, 'The subject stops right before the verb "created."');
+T('subj', 16, '[Every book on the dusty shelves in the library] {was carefully cataloged by the librarian.}', COMPLETE, 'The subject stops right before "was cataloged."');
+T('subj', 17, '[The sparking jewels in the display case] {attracted attention of every shopper.}', COMPLETE, 'The subject stops right before the verb "attracted."');
+T('subj', 18, '[A flock of brightly colored parrots] {flew over the dense jungle canopy.}', COMPLETE, 'The subject stops right before the verb "flew."');
+T('subj', 19, '[The gentle giant in the blue hat] {climbed down the large tree.}', COMPLETE, 'The subject stops right before the verb "climbed."');
+T('subj', 20, '[Many species of birds] {live in the preserve.}', COMPLETE, 'The subject stops right before the verb "live."');
+C('subj', 26, 'The cat and the dog slept peacefully on the couch after a long day of playing.', 'CSCP', 'Compound Subject', 'Two subjects (cat AND dog), one verb (slept).');
+C('subj', 27, 'The teacher collected the homework and graded the tests during her lunch break.', 'CSCP', 'Compound Predicate', 'One teacher doing two things: collected AND graded.');
+C('subj', 28, 'The storm clouds and the strong winds signaled that a thunderstorm was approaching.', 'CSCP', 'Compound Subject', 'Two subjects: clouds AND winds.');
+C('subj', 29, 'My best friend and my cousin are planning a trip to the mountains next summer.', 'CSCP', 'Compound Subject', 'Two subjects: friend AND cousin.');
+C('subj', 30, 'The chef chopped the vegetables and sauteed them in olive oil before adding spices.', 'CSCP', 'Compound Predicate', 'One chef, two verbs: chopped AND sauteed.');
+C('subj', 31, 'Annie had a piano lesson after school and then met with her study group before going home for dinner.', 'CSCP', 'Compound Predicate', 'One Annie doing a bunch of verbs: had, met, going.');
+C('subj', 32, 'The princess and the prince attended the banquet dressed in their finest attire.', 'CSCP', 'Compound Subject', 'Two subjects: princess AND prince.');
+C('subj', 33, 'I am going to study while Darlene and Ryan go to the store.', 'CSCP', 'Compound Subject', 'Darlene AND Ryan share the verb "go."');
+
+/* ---------- Unit: Conjunctions & Clauses (G, H) ---------- */
+M('clause', 'G', 'What is a coordinating conjunction?', [
+  'A word that joins words, phrases, or clauses of equal rank (FANBOYS: for, and, nor, but, or, yet, so)',
+  'A word that connects a dependent clause to an independent clause (because, if, when)',
+  'A word that shows where or when something is (on, under, during)',
+  'A pair of words that work together (either/or, neither/nor)'
+], 0, 'FANBOYS! For, And, Nor, But, Or, Yet, So.', [null, 'That\'s a SUBORDINATING conjunction.', 'That\'s a preposition.', 'That\'s a CORRELATIVE conjunction.']);
+T('clause', 34, 'Judy was cold, [so] she put on a coat.', CONJ, '"So" is the S in FANBOYS.');
+T('clause', 35, 'The waitress was very rude, [but] the meal was delicious.', CONJ, '"But" is the B in FANBOYS.');
+T('clause', 36, 'The game was cancelled, [so] we went to Steadfast for a treat.', CONJ, '"So" is the S in FANBOYS.');
+T('clause', 37, 'Jimmy does not eat cheese, [nor] does he eat chicken.', CONJ, '"Nor" is the N in FANBOYS.');
+T('clause', 38, 'Jane has a piano at home, [and] she plays it very well.', CONJ, '"And" is the A in FANBOYS.');
+T('clause', 39, 'The sky darkened quickly, [but] the storm did not arrive until much later.', CONJ, '"But" joins the two halves. "Until" is not a FANBOYS word.');
+T('clause', 40, 'Mia wanted a good seat for the concert, [so] she bought her ticket online a month before the concert.', CONJ, '"So" is the S in FANBOYS.');
+T('clause', 41, 'The movie was long, [yet] it entertained us from start to finish.', CONJ, '"Yet" is the Y in FANBOYS.');
+D('clause', [
+  ['Clause', 'Includes BOTH a subject and a predicate.', 42],
+  ['Phrase', 'Includes a subject OR a predicate, but NOT both.', 43],
+  ['Independent Clause', 'A clause that can stand on its own.', 44],
+  ['Dependent Clause', 'A clause that CANNOT stand on its own.', 45]
+]);
+T('clause', 46, '{Although the mountain trail was steep and challenging,} [the hikers managed to reach the summit before sunset.]', CLAUSE, 'It starts with "Although," so it can\'t stand alone.');
+T('clause', 47, '[The cat hid under the table] {because it was frightened by the loud thunder.}', CLAUSE, '"Because..." can\'t stand alone. Try saying just that part. Weird, right?');
+T('clause', 48, '{Whenever the children visit their grandparents,} [they spend hours listening to stories about the past.]', CLAUSE, 'It starts with "Whenever," so it leaves you hanging.');
+T('clause', 49, '[The flowers bloomed beautifully this spring] {since the weather had been mild and rainy.}', CLAUSE, '"Since..." needs the other half to make sense.');
+T('clause', 50, '{After the final bell rang,} [the students hurried out of the building to catch their bus.]', CLAUSE, '"After the final bell rang" is not a complete thought by itself.');
+T('clause', 51, '{If the rain continues all afternoon,} [we\'ll need to reschedule the picnic for another day.]', CLAUSE, '"If..." clauses always need a partner.');
+T('clause', 52, '{When Dereck studied for his chemistry quiz at the coffee shop,} [it was very noisy.]', CLAUSE, 'Long clause, but "When..." still can\'t stand alone.');
+T('clause', 53, '{Because I did not do my homework,} [I was not prepared for the class discussion.]', CLAUSE, '"Because..." is the dependent part.');
+T('clause', 54, '[His sister was watching television] {while Tom was studying for his test.}', CLAUSE, '"While..." is the dependent part.');
+T('clause', 55, '[I suddenly remembered that biking is exercise] {when I struggled to pedal up the hill.}', CLAUSE, '"When I struggled..." can\'t stand alone.');
+
+/* ---------- Unit: Sentence Types (I, U, V) ---------- */
+C('sent', 56, 'This morning, my little brother, Jake, got a toy in his breakfast cereal box.', 'STRUCT', 'Simple', 'One subject (brother) and one verb (got). Commas don\'t make it compound.');
+C('sent', 57, 'Jim didn\'t take good notes, but Mary helped him study for the test.', 'STRUCT', 'Compound', 'Two complete sentences joined by ", but."');
+C('sent', 58, 'My grandfather made his fortune in the computer industry.', 'STRUCT', 'Simple', 'One independent clause. Nothing extra.');
+C('sent', 59, 'Liam is leaving next Wednesday if he can take time off from work.', 'STRUCT', 'Complex', '"If he can take time off" can\'t stand alone. 1 independent + 1 dependent.');
+C('sent', 60, 'Unless I am mistaken, the first door on the left is the entrance to the art room; however, it may be another door farther along.', 'STRUCT', 'Compound-Complex', '"Unless I am mistaken" is dependent. Then two independent clauses joined by "; however,".');
+C('sent', 61, 'Frederick Douglass married Anna Murray in 1838, and the two had five children together.', 'STRUCT', 'Compound', 'Two complete sentences joined by ", and."');
+C('sent', 63, 'Please do not hold the door open too long; if you do, the alarm will sound!', 'STRUCT', 'Compound-Complex', 'Two independent clauses (split by the semicolon) plus the dependent "if you do."');
+C('sent', 64, 'Walk over to the outlet store or use some of the money to take a taxi.', 'STRUCT', 'Compound', 'Your answer key calls this compound: two commands (each with a hidden "you") joined by "or."');
+C('sent', 65, 'Lisa hung pictures of Harry Potter characters in her little sister\'s bedroom.', 'STRUCT', 'Simple', 'One subject, one verb. Simple.');
+C('sent', 66, 'I bought red velvet cake for dessert tonight, and I can\'t wait to eat it!', 'STRUCT', 'Compound', 'Two complete sentences joined by ", and."');
+C('sent', 67, 'After he spilled chili on his favorite shirt, Bruce admitted that he should have sat at the table to eat.', 'STRUCT', 'Complex', '"After he spilled chili..." is dependent. Only one independent clause: Bruce admitted.');
+C('sent', 68, 'In his speeches, Frederick Douglass recalled life as a slave, and he called for an immediate end to slavery.', 'STRUCT', 'Compound', 'Two complete sentences joined by ", and."');
+C('sent', 69, 'The three main characters in the play constantly bickered, yelled, or argued.', 'STRUCT', 'Simple', 'Three verbs, ONE subject. That\'s a compound predicate, but still a simple sentence.');
+D('sent', [
+  ['Interrogative sentence', 'A sentence that asks a question.', 147],
+  ['Compound sentence', 'A sentence that has 2 independent clauses.', 148],
+  ['Compound-Complex sentence', 'A sentence with 2 or more independent clauses and 1 or more dependent clauses.', 149],
+  ['Imperative sentence', 'A sentence that expresses a demand or an order.', 150],
+  ['Declarative sentence', 'A sentence that declares information.', 151],
+  ['Exclamatory sentence', 'A sentence that expresses strong emotion.', 152],
+  ['Simple sentence', 'A sentence that has 1 independent clause.', 153],
+  ['Complex sentence', 'A sentence with 1 independent clause and 1 dependent clause.', '153b']
+]);
+C('sent', 154, 'You need to text me when you get home.', 'PURPOSE', 'Imperative', 'It\'s telling someone what to do: text me. That makes it a command.');
+C('sent', 155, 'I can\'t wait for Christmas!', 'PURPOSE', 'Exclamatory', 'Big feelings plus an exclamation point.');
+C('sent', 156, 'Who are you talking to?', 'PURPOSE', 'Interrogative', 'It asks a question.');
+C('sent', 157, 'Take out the trash.', 'PURPOSE', 'Imperative', 'A command. Every parent\'s favorite sentence.');
+C('sent', 158, 'My birthday is in March.', 'PURPOSE', 'Declarative', 'It just states a fact.');
+C('sent', 159, 'Maya is going to see Taylor Swift this weekend.', 'PURPOSE', 'Declarative', 'It states info. No question, no command.');
+C('sent', 160, 'Does Maya play the trumpet?', 'PURPOSE', 'Interrogative', 'It asks a question.');
+
+/* ---------- Unit: Objects (J, K) ---------- */
+T('obj', 70, 'The archaeologist carefully examined the ancient [artifacts] displayed in the museum\'s new exhibit.', DOBJ, 'Examined WHAT? The artifacts.');
+T('obj', 71, 'After the intense debate, the judge announced the final [verdict] to the courtroom.', DOBJ, 'Announced WHAT? The verdict.');
+T('obj', 72, 'The gardener trimmed the [hedges] along the pathway and planted [flowers] near the fence.', DOBJ, 'Trimmed WHAT? Hedges. Planted WHAT? Flowers. Two verbs, two direct objects.');
+T('obj', 73, 'The writer submitted her latest [manuscript] to the editor for review, hoping for constructive feedback.', DOBJ, 'Submitted WHAT? Her manuscript.');
+T('obj', 74, 'The detective uncovered a crucial [clue] hidden under the floorboards in the abandoned house.', DOBJ, 'Uncovered WHAT? A clue.');
+T('obj', 75, 'The chef prepared a delicious [meal] for the guests, combining fresh herbs and seasonal ingredients.', DOBJ, 'Prepared WHAT? A meal.');
+T('obj', 76, 'Michael shoveled the [snow] on the driveway for his grandparents.', DOBJ, 'Shoveled WHAT? The snow.');
+T('obj', 77, 'The professor explained the complex [theory] using examples from real world scenarios.', DOBJ, 'Explained WHAT? The theory.');
+T('obj', 78, 'The teacher handed the [students] their graded assignments before the bell rang.', IOBJ, 'Handed WHAT? Assignments (direct object). Handed them TO WHOM? The students.');
+T('obj', 79, 'The librarian gave the [children] a list of recommended books for the summer reading program.', IOBJ, 'Gave WHAT? A list of books. Gave it TO WHOM? The children.');
+T('obj', 80, 'The tour guide showed the [visitors] the most historic parts of the city during the walking tour.', IOBJ, 'Showed WHAT? The historic parts. Showed them TO WHOM? The visitors.');
+T('obj', 81, 'The manager offered the [employees] extra time off as a reward for their hard work.', IOBJ, 'Offered WHAT? Time off. TO WHOM? The employees.');
+T('obj', 82, 'The grandmother knitted her [grandchildren] cozy scarves for the winter.', IOBJ, 'Knitted WHAT? Scarves. FOR WHOM? The grandchildren.');
+
+/* ---------- Unit: Verbs (L, M) ---------- */
+C('verbs', 83, 'The athlete [sprinted] across the finish line to win the gold medal.', 'VERB', 'Action', 'Sprinting is something you DO.');
+C('verbs', 84, 'The artist [painted] a vivid landscape of the countryside at sunrise.', 'VERB', 'Action', 'Painting is something you DO.');
+C('verbs', 85, 'The students [have been] studying for the upcoming test all week.', 'VERB', 'Helping', '"Have been" helps the main verb "studying."');
+C('verbs', 86, 'The soup [tasted] delicious after simmering on the stove for hours.', 'VERB', 'Linking', 'The soup isn\'t tasting anything! "Tasted" links soup to "delicious." Swap in "was": the soup was delicious.');
+C('verbs', 87, 'The children were [playing] in the yard when it started raining.', 'VERB', 'Action', '"Playing" is the action. "Were" is the helper here.');
+C('verbs', 88, 'The sky [remained] cloudy throughout the afternoon, hinting at a possible storm.', 'VERB', 'Linking', 'Swap in "was": the sky was cloudy. That\'s linking.');
+C('verbs', 89, 'The scientist discovered a new species of butterfly in the rainforest.', 'TI', 'Transitive', 'Discovered WHAT? A species. It has a direct object.');
+C('verbs', 90, 'After the rainstorm, the flowers bloomed beautifully in the garden.', 'TI', 'Intransitive', 'Bloomed WHAT? Nothing. "Beautifully" is an adverb and "in the garden" is a prepositional phrase.');
+C('verbs', 91, 'The dog barked loudly at the mail carrier passing by the house.', 'TI', 'Intransitive', 'Barked WHAT? Nothing. "At the mail carrier" is a prepositional phrase, not an object.');
+C('verbs', 92, 'The students organized a fundraiser to help their local community.', 'TI', 'Transitive', 'Organized WHAT? A fundraiser.');
+C('verbs', 93, 'The children played outside until the sun began to set.', 'TI', 'Intransitive', 'Played WHAT? Nothing here. "Outside" is an adverb.');
+C('verbs', 94, 'The athlete kicked the soccer ball across the field with precision.', 'TI', 'Transitive', 'Kicked WHAT? The ball.');
+C('verbs', 95, 'The audience laughed uncontrollably at the comedian\'s jokes.', 'TI', 'Intransitive', 'Laughed WHAT? Nothing. "At the jokes" is a prepositional phrase.');
+C('verbs', 96, 'Rosa usually eats a blueberry muffin for breakfast.', 'TI', 'Transitive', 'Eats WHAT? A muffin.');
+C('verbs', 97, 'She sang the aria beautifully.', 'TI', 'Transitive', 'Sang WHAT? The aria. (Just "She sang beautifully" would be intransitive.)');
+C('verbs', 98, 'The toddler cried for her mother when she fell off the swings.', 'TI', 'Intransitive', 'Cried WHAT? Fell WHAT? Neither verb passes its action to an object.');
+
+/* ---------- Unit: Adverbs & Adjectives (N, O) ---------- */
+C('mods', 99, 'The children ran [outside] as soon as the rain stopped.', 'ADV', 'Place', 'Ran WHERE? Outside.');
+C('mods', 100, 'She always arrives [early] to the office to prepare for the day.', 'ADV', 'Time', 'Arrives WHEN? Early.');
+C('mods', 101, 'The cake is [extremely] delicious, and everyone wants a second slice.', 'ADV', 'Degree', 'HOW delicious? Extremely. That\'s how much.');
+C('mods', 102, 'She danced [gracefully] across the stage during the recital.', 'ADV', 'Manner', 'Danced HOW? Gracefully.');
+C('mods', 103, 'The teacher did [not] approve of the students\' late submissions.', 'ADV', 'Negation', '"Not" flips it to a no. ("Did" is the helping verb, "approve" is the main verb.)');
+C('mods', 104, 'She [never] forgets to bring her lunch to school.', 'ADV', ['Frequency', 'Negation'], '"Never" tells how often (zero times!). Your key accepts frequency AND negation.');
+C('mods', 105, 'The wind howled [loudly] throughout the night.', 'ADV', 'Manner', 'Howled HOW? Loudly.');
+C('mods', 106, 'The kids scattered [everywhere] when the bell rang.', 'ADV', 'Place', 'Scattered WHERE? Everywhere.');
+C('mods', 107, 'The [bright] stars twinkled in the [night] sky, lighting up the darkness.', 'ADJ', 'Descriptive', 'They describe what the stars and the sky are like.');
+C('mods', 108, '[Which] dress do you want to wear to the party tonight?', 'ADJ', 'Interrogative', '"Which" asks a question about the dress.');
+C('mods', 109, 'The [old] house at the end of the street is filled with [fascinating] antiques.', 'ADJ', 'Descriptive', 'They describe the house and the antiques.');
+C('mods', 110, '[These] cookies are fresh out of the oven, and they smell amazing.', 'ADJ', 'Demonstrative', '"These" points to specific cookies.');
+C('mods', '111a', '[That] was the best concert I\'ve ever attended!', 'ADJ', 'Demonstrative', '"That" points to a specific concert.');
+C('mods', '111b', 'That was the [best] concert I\'ve ever attended!', 'ADJ', 'Superlative', 'Good, better, BEST. Best means top of all of them.');
+C('mods', 112, 'The book is [more] interesting than the one we read last month.', 'ADJ', 'Comparative', '"More" compares TWO books.');
+
+/* ---------- Unit: Pronouns (P, Q, R) ---------- */
+D('pron', [
+  ['Subjective pronoun', 'DOES the action in a sentence. Examples: he, she, I, they, we.', 113],
+  ['Objective pronoun', 'RECEIVES the action. Examples: him, her, me, them, us.', 114]
+]);
+C('pron', 115, '[He] quickly finished his homework before the movie started.', 'SO', 'Subjective', '"He" is the one doing the finishing.');
+C('pron', 116, '[They] are planning a surprise party for their friend\'s birthday.', 'SO', 'Subjective', '"They" are doing the planning.');
+C('pron', 117, 'The teacher gave [me] a perfect score on my assignment.', 'SO', 'Objective', 'The teacher does the giving. "Me" receives it.');
+C('pron', 118, '[She] walked to the park after school to meet her friends.', 'SO', 'Subjective', '"She" does the walking.');
+C('pron', 119, 'Sarah showed [them] the photos of her vacation in Italy.', 'SO', 'Objective', 'Sarah does the showing. "Them" receives it.');
+C('pron', 120, '[I] have always loved reading books in the quiet of the library.', 'SO', 'Subjective', '"I" is the one doing the loving.');
+C('pron', 121, '[She] always brings [her] dog to the park every morning.', 'PRON', 'Personal', 'They refer to a specific person.');
+C('pron', 122, '[Who] is going to the science fair with us tomorrow?', 'PRON', 'Interrogative', '"Who" asks a question.');
+C('pron', 123, '[These] are the books that I want to borrow from the library.', 'PRON', 'Demonstrative', '"These" points to specific books.');
+C('pron', 124, '[Everyone] in class was excited about the upcoming field trip.', 'PRON', 'Indefinite', '"Everyone" doesn\'t name anybody specific.');
+C('pron', 125, '[They] spent the afternoon hiking through the forest.', 'PRON', 'Personal', '"They" refers to specific people.');
+C('pron', 126, '[Somebody] left their umbrella in the classroom after the rainstorm.', 'PRON', 'Indefinite', '"Somebody" = we don\'t know who. Not specific.');
+C('pron', 127, '[Who] should I deliver this pizza to?', 'PRON', 'Interrogative', '"Who" asks a question. (Important pizza question.)');
+C('pron', 128, '[These] are the shoes I bought on sale last week.', 'PRON', 'Demonstrative', '"These" points to specific shoes.');
+T('pron', 129, 'The {dog} chased [its] tail in circles until [it] became dizzy.', ANTE, '"Its" and "it" both point back to the dog.');
+T('pron', 130, 'The teacher asked the {students} to submit [their] essays by Friday, but [they] didn\'t meet the deadline.', ANTE, '"Their" and "they" point back to the students. Not the teacher!');
+T('pron', 131, 'After {Sarah} finished [her] homework, [she] decided to go for a walk in the park.', ANTE, '"Her" and "she" both point back to Sarah.');
+T('pron', 132, 'The {children} were playing in the yard when [they] heard a loud noise from inside the house.', ANTE, '"They" points back to the children.');
+T('pron', 133, '{John} didn\'t enjoy [his] birthday party, but [he] still thanked everyone for coming.', ANTE, '"His" and "he" point back to John.');
+T('pron', 134, 'The teacher explained the project to [her] {students,} and [they] were excited to begin.', [ANTE[0], {k:'tap', set:'B', p:'Now tap the antecedent of "they."', lab:'Antecedent'}], '"They" points back to the students. ("Her" goes with the teacher.)');
+
+/* ---------- Unit: Predicates, Appositives & Commas (S, T, W) ---------- */
+D('app', [
+  ['Predicate nominative', 'A NOUN that comes after a linking verb.', 135],
+  ['Predicate adjective', 'An ADJECTIVE that comes after a linking verb.', 136]
+]);
+C('app', 137, 'The actress appeared [tired] after the long performance.', 'PNPA', 'Predicate Adjective', '"Tired" is an adjective describing the actress.');
+C('app', 138, 'The novel\'s theme was [complex], and the protagonist, a young lawyer, struggled with moral dilemmas.', 'PNPA', 'Predicate Adjective', '"Complex" is an adjective describing the theme.');
+C('app', 139, 'The sky above us became a [canvas] of vibrant colors.', 'PNPA', 'Predicate Nominative', '"Canvas" is a noun. The sky = a canvas.');
+C('app', 140, 'His explanation seemed [inaccurate], but his analysis of the data was [useful].', 'PNPA', 'Predicate Adjective', 'Both are adjectives describing the subject.');
+C('app', 141, 'The new student is an [artist] with a passion for sculpture.', 'PNPA', 'Predicate Nominative', '"Artist" is a noun. The student = an artist.');
+T('app', 142, 'The author [J.K Rowling] wrote the famous Harry Potter series.', APPO('Essential'), 'No commas. Without her name you wouldn\'t know WHICH author, so it\'s essential.');
+T('app', 143, 'Dr. Thompson, [a renowned surgeon,] spoke at the medical conference yesterday.', APPO('Nonessential'), 'Extra info between commas. Remove it and the sentence still works. Nonessential.');
+T('app', 144, 'The Statue of Liberty, [a symbol of freedom,] stands in the New York Harbor.', APPO('Nonessential'), 'Extra info between commas. Nonessential.');
+T('app', 145, 'The novel [Pride and Prejudice] remains a timeless classic.', APPO('Essential'), 'Which novel? You need the title. Essential.');
+T('app', 146, 'My friend [Emma] is coming over for dinner tonight.', APPO('Essential'), 'Which friend? Emma. You need it, so it\'s essential.');
+M('app', 161, 'Which sentence has correct comma placement?', [
+  'I took Angie, the one with the freckles to the movie last night.',
+  'I took Angie, the one with the freckles, to the movie last night.',
+  'I took Angie the one with the freckles to the movie last night.',
+  'I took Angie, the one with the freckles, to the movie, last night.'
+], 1, '"The one with the freckles" is extra info (a nonessential appositive), so it gets a comma on BOTH sides.', [
+  'Missing the comma AFTER "freckles." Extra info needs commas on both sides.', null,
+  'No commas at all, but "the one with the freckles" is extra info.',
+  'The comma before "last night" doesn\'t belong there.'
+], {knote:'Heads up: the printed answer key says C here. C has no commas at all, which breaks the appositive rule from Part T. B is the one that follows the rule.'});
+M('app', 162, 'Which sentence has correct comma placement?', [
+  'Jeremy, and I, have had our share of arguments.',
+  'Jeremy and I, have had our share of arguments.',
+  'Jeremy and I have had our share of arguments.',
+  'Jeremy and I have had, our share of arguments.'
+], 2, '"Jeremy and I" is one compound subject. No commas needed anywhere.', [
+  'Never put commas around "and" when it joins two subjects.',
+  'Don\'t split the subject from its verb with a comma.', null,
+  'Don\'t split the verb from its object with a comma.'
+]);
+M('app', 163, 'Which sentence has correct comma placement?', [
+  'She left Albany, New York, on January 18 of that year.',
+  'She left Albany, New York on January 18, of that year.',
+  'She left Albany New York, on January 18 of that year.',
+  'She left Albany New York on January 18 of that year.'
+], 0, 'City, State, then the rest of the sentence. The state gets a comma on BOTH sides.', [
+  null,
+  'Needs a comma after "New York," and none after "18."',
+  'Needs a comma between the city and the state.',
+  'Missing both commas around "New York."'
+], {knote:'Heads up: the printed answer key says B here. B is missing the comma after "New York" and adds one after "18." A follows the City, State, rule.'});
+
+/* ---------- Unit: Figurative Language (X) ---------- */
+M('fig', 'ISHAMPOO', 'What does ISHAMPOO help you remember?', [
+  '8 types of figurative language',
+  'The parts of a plot diagram',
+  'The 5 STEAL clues for characters',
+  'The FANBOYS conjunctions'
+], 0, 'Idiom, Simile, Hyperbole, Alliteration, Metaphor, Personification, Onomatopoeia, Oxymoron.', [null, 'Plot is exposition, rising action, climax, and so on.', 'That\'s STEAL: Says, Thinks, Effect, Actions, Looks.', 'FANBOYS is for, and, nor, but, or, yet, so.']);
+C('fig', 164, 'It\'s raining cats and dogs out there!', 'FIG', 'Idiom', 'No actual cats. It just means it\'s pouring.');
+C('fig', 165, 'The microwave told me it was done.', 'FIG', 'Personification', 'Microwaves can\'t talk. Human action, non-human thing.');
+C('fig', 166, 'The moon was a lantern in the sky.', 'FIG', 'Metaphor', 'Says the moon IS a lantern. No like or as.');
+C('fig', 167, 'My mom is like an angry tiger when I don\'t clean my room.', 'FIG', 'Simile', '"Like" gives it away. Simile.');
+C('fig', 168, 'That backpack weighs a million pounds.', 'FIG', 'Hyperbole', 'Not a million. Massive exaggeration.');
+C('fig', 169, 'Bang! The pot fell on the kitchen floor.', 'FIG', 'Onomatopoeia', '"Bang" is a sound word.');
+C('fig', 170, 'That baby is pretty ugly if you ask me.', 'FIG', 'Oxymoron', '"Pretty" and "ugly" are opposites smashed together.');
+C('fig', 171, 'The cactus stretched its arms towards the sky.', 'FIG', 'Personification', 'Cacti don\'t stretch like people do.');
+C('fig', 172, 'Just do it! Stop beating around the bush.', 'FIG', 'Idiom', 'Nobody\'s hitting a bush. It means stop avoiding the point.');
+C('fig', 173, 'I am so tired; I could sleep for a week.', 'FIG', 'Hyperbole', 'A week? Huge exaggeration.');
+C('fig', 174, 'Act naturally!', 'FIG', 'Oxymoron', 'Acting is fake. Natural is real. Opposites together.');
+
+/* ---------- Unit: Story Elements & Plot (Y, Z, AA) ---------- */
+D('story', [
+  ['Protagonist', 'The main character in a story.', 175],
+  ['Antagonist', 'The character who creates conflict for the protagonist.', 176],
+  ['Conflict', 'A struggle between the protagonist and the antagonist.', 177],
+  ['Setting', 'When and where a story takes place.', 178],
+  ['Theme', 'The moral lesson of a story.', 179],
+  ['Mood', 'The READER\'s emotion towards a scene.', 180],
+  ['Tone', 'The AUTHOR\'s emotion towards a scene.', 181],
+  ['Diction', 'The word choice that an author uses.', 182],
+  ['Imagery', 'Vivid descriptions of the setting.', 183],
+  ['Central Idea', 'A short summary of the story.', 184],
+  ['Motif', 'A recurring element that holds significance in the story.', 185],
+  ['Symbolism', 'A person or thing that holds a deeper meaning than its literal meaning.', 186],
+  ['External conflict', 'A struggle that happens OUTSIDE of a character.', 187],
+  ['Internal conflict', 'A struggle that happens INSIDE a character.', 188]
+]);
+D('story', [
+  ['Exposition', 'The start of the story, where the reader learns the setting and meets the protagonist.', 189],
+  ['Inciting incident', 'One single event that kickstarts the rising action.', 190],
+  ['Rising action', 'All the events after the inciting incident that lead up to the climax.', 191],
+  ['Climax', 'The most dramatic point of the story. The turning point.', 192],
+  ['Falling action', 'The events after the climax, where the conflict starts to be resolved.', 193],
+  ['Resolution', 'The end of the story, where the conflict is resolved.', 194]
+], 'Which part of the plot diagram is this?');
+M('story', 'plot1', 'Which part of the plot comes right AFTER the climax?', ['Rising action', 'Falling action', 'Exposition', 'Inciting incident'], 1,
+  'Climax is the peak. After it, things start to wind down: falling action.', ['Rising action comes BEFORE the climax.', null, 'Exposition is the very beginning.', 'The inciting incident kicks off the rising action, way before the climax.']);
+M('story', 'plot2', 'Mood vs. tone: which one is the READER\'s feeling?', ['Mood', 'Tone'], 0,
+  'Mood = how YOU feel reading it. Tone = how the AUTHOR feels about it.', [null, 'Tone is the AUTHOR\'s feeling.']);
+
+/* ---------- Unit: Characters, Genres & POV (BB, CC, DD, EE) ---------- */
+M('char', 'STEAL1', 'In STEAL, what does the E stand for?', ['Effect on others', 'Emotions', 'Ending', 'Energy'], 0,
+  'S = Says, T = Thinks, E = Effect on others, A = Actions, L = Looks.', [null, 'Close, but feelings show up in T (what the character Thinks).', 'Nope, endings are plot stuff.', 'Not a STEAL letter.']);
+M('char', 'STEAL2', 'In STEAL, what does the L stand for?', ['Lies', 'Looks', 'Lessons', 'Location'], 1,
+  'L = Looks: what the character looks like.', ['Not a STEAL letter.', null, 'Lessons are theme, not characterization.', 'Location is setting.']);
+D('char', [
+  ['Characterization', 'How an author builds the personality of a character.', 195],
+  ['Indirect characterization', 'The character\'s personality is shown through STEAL clues.', 196],
+  ['Direct characterization', 'The character\'s personality is described straight out.', 197]
+]);
+C('char', 198, '"Why don\'t you just leave me alone?" Clara snapped, slamming her book shut and storming out of the room. Her brother watched her go, shaking his head. "She\'s always like this when she doesn\'t get her way," he muttered.', 'CHAR', 'Indirect', 'Nobody says "Clara is moody." You figure it out from what she says and does.', {quote:true});
+C('char', 199, 'Samantha bit her lip as she watched her classmates whispering together. "I know they don\'t like me," she thought, her stomach tightening. Across the room, the whispers stopped, and one girl glanced her way, her face a mixture of pity and amusement.', 'CHAR', 'Indirect', 'You learn about Samantha from clues (what she thinks, how she looks), not from a label.', {quote:true});
+C('char', 200, 'Mr. Thomson was a stern and no-nonsense teacher, known for his strict rules and unyielding demeanor. He rarely smiled, and when he did, it seemed forced, like a mask he put on for polite company.', 'CHAR', 'Direct', 'The author flat out TELLS you: "stern and no-nonsense."', {quote:true});
+C('char', 201, 'The man wore a threadbare coat patched in multiple places, his hands rough and calloused from years of hard labor. He stooped slightly as he walked, his heavy boots scraping the gravel path with each step.', 'CHAR', 'Indirect', 'You figure out he\'s worked hard his whole life from how he LOOKS.', {quote:true});
+D('char', [
+  ['Round character', 'A complex character.', 202],
+  ['Flat character', 'A character who lacks depth.', 203],
+  ['Dynamic character', 'A character who goes through a big change.', 204],
+  ['Static character', 'A character who does NOT change.', 205]
+]);
+add('char', {n:'206', q:'Pick all FOUR genres.', steps:[{k:'multi', c:['Poetry', 'Mystery', 'Drama', 'Fantasy', 'Fiction', 'Comedy', 'Non-fiction'], a:[0, 2, 4, 6],
+  no:{1:'Mystery is a TYPE of fiction, not one of the 4 big genres.', 3:'Fantasy is a TYPE of fiction.', 5:'Comedy is a type of drama or fiction.'}}],
+  why:'The 4 genres: poetry, drama, fiction, non-fiction.'});
+C('char', 210, '"I was feeling sad and nervous. I didn\'t want to tell my mom that I broke the window. When I finally told her, she seemed calm."', 'POV', '1st Person', '"I" = the narrator is the character.', {quote:true});
+C('char', 211, '"You are feeling sad and nervous. You didn\'t want to tell your mom that you broke the window. When you finally did tell her, she seemed calm."', 'POV', '2nd Person', '"You" = second person.', {quote:true});
+C('char', 212, '"He was sad. He felt nervous. He didn\'t want to tell his mom that he broke the window. When he finally did, she seemed calm."', 'POV', '3rd Person Limited', 'We get inside HIS head only. Mom just "seemed" calm, so we don\'t know her real feelings.', {quote:true});
+C('char', 213, '"He looked sad. He seemed nervous. He said he didn\'t want to tell his mom that he broke the window. When he finally told her, she seemed calm."', 'POV', '3rd Person Objective', 'Only what a camera could see and hear: looked, seemed, said. No feelings from inside anyone\'s head.', {quote:true});
+C('char', 214, '"He was sad. He felt nervous. He didn\'t want to tell his mom that he broke the window. When he finally told her, she was calm."', 'POV', '3rd Person Omniscient', 'The narrator knows HIS feelings AND that she WAS calm. All-knowing.', {quote:true});
+
+/* ---------- Unit: Reading (Section 3) ---------- */
+function R(n, q, c, a, why, no){ M('read', n, q, c, a, why, no, {pass:true}); }
+R(215, 'What is the tone of the passage?', ['Nostalgic', 'Peaceful', 'Ominous', 'Tense'], 1,
+  'Warm water, rabbits, a still heron, "tranquil quiet." Total chill vibes.',
+  ['Nostalgic means missing the past. The passage isn\'t looking back.', null, 'Ominous means something bad is coming. Nothing scary here.', 'Tense means nervous energy. This scene is relaxed.']);
+R(216, 'What mood is created by the imagery in the passage?', ['Anxiety', 'Excitement', 'Calmness', 'Suspense'], 2,
+  'Still water, soft wings, golden light. You feel calm reading it.',
+  ['Nothing here makes you worried.', 'It\'s slow and quiet, not hype.', null, 'There\'s no "what happens next?!" moment.']);
+R(217, 'Which word best reflects the tranquil mood of the scene?', ['"Skittering"', '"Motionless"', '"Narrow"', '"Tracks"'], 1,
+  'The heron stands motionless. Total stillness = tranquil.',
+  ['Skittering is quick, noisy movement. Not tranquil.', null, 'Narrow describes size, not mood.', 'Tracks are just animal prints. No mood there.']);
+R(218, 'What sensory detail is emphasized when describing the leaves?', ['Smell', 'Sight', 'Touch', 'Sound'], 3,
+  'The leaves are so crisp a lizard makes a "great skittering." That\'s a sound.',
+  ['Nothing about how the leaves smell.', 'The big detail is the noise, not how they look.', '"Crisp" is close, but the point is the noise they make.', null]);
+R(219, 'How does Steinbeck\'s description of herons contribute to the imagery of the scene?', ['It emphasizes the bustling activity of the clearing.', 'It creates a sense of danger.', 'It highlights the stillness and beauty of nature.', 'It introduces an element of mystery.'], 2,
+  'One heron stands motionless, one flies softly in golden light. Still and beautiful.',
+  ['The herons are still, not busy.', 'No danger. One waits, one flies softly.', null, 'Nothing hidden or mysterious about them.']);
+R(220, 'What does the phrase "wings beating softly in the golden light" do?', ['It creates tension.', 'It evokes a sense of beauty and serenity.', 'It introduces a sense of urgency.', 'It emphasizes the struggle of survival.'], 1,
+  'Soft wings plus golden light = beautiful and peaceful (serenity).',
+  ['Soft wings in golden light aren\'t tense.', null, 'Nothing is rushing.', 'No fight to survive here.']);
+R(221, 'What does the description of the path "beaten hard by boys" suggest about the area?', ['It is frequently visited and well-used.', 'It is dangerous and overgrown.', 'It is isolated and forgotten.', 'It is strictly reserved for tramps.'], 0,
+  'A path gets "beaten hard" when tons of feet walk on it.',
+  [null, 'If it\'s beaten hard, it\'s clear, not overgrown.', 'Boys AND tramps use it. Not forgotten.', 'Boys use it too, so it\'s not just for tramps.']);
+R(222, 'The phrase "tramps who come wearily" gives insight into which part of the tramps\' lives?', ['Their wealth', 'Their excitement for travel', 'Their relationship with the ranch owners', 'Their hard labor and fatigue'], 3,
+  '"Wearily" means worn out. They\'re tired from hard work and travel.',
+  ['Tramps don\'t have much money.', '"Wearily" means tired, not excited.', 'Ranch owners aren\'t part of this phrase.', null]);
+R(223, 'What does the description of the Salinas River "twinkling over the yellow sands" suggest?', ['The river is deep and foreboding.', 'The river is shallow and lifeless.', 'The river is violent and dangerous.', 'The river is lively and full of light.'], 3,
+  'Twinkling = sparkly and bright. Lively and full of light.',
+  ['Twinkling is bright and cheerful, not scary.', 'Twinkling water isn\'t lifeless.', 'Nothing violent about twinkling.', null]);
+R(224, 'Which phrase best illustrates Steinbeck\'s use of personification?', ['"The water is warm"', '"The wind dies"', '"The tracks of deer"', '"The leaves lie deep"'], 3,
+  'Your answer key picks this one: "lie" is something people do (lie down to rest), so the leaves are acting human.',
+  ['That\'s just a fact about temperature.', 'Super close, and lots of people pick this one. Your answer key goes with "the leaves lie deep" though.', 'Tracks are just tracks. No human action.', null]);
+R(225, 'What does the phrase "the clearing settles into a tranquil quiet" imply about the passage\'s setting?', ['It is vibrant and noisy.', 'It is foreboding and unsettling.', 'It is a calm and peaceful refuge.', 'It is barren and desolate.'], 2,
+  'Tranquil = calm. The clearing is a peaceful little hideout.',
+  ['"Tranquil quiet" is the opposite of noisy.', 'Tranquil means calm, not creepy.', null, 'Barren means empty and lifeless. This place is full of animals.']);
+R(227, 'What is significant about Steinbeck\'s choice to emphasize natural imagery in this passage?', ['It reveals the harshness of wilderness.', 'It provides a sharp contrast to human struggles.', 'It introduces a theme of survival.', 'It sets up a conflict with nature.'], 1,
+  'The peaceful nature is a big contrast to the hard lives of the people (like the tired tramps).',
+  ['The nature here is gentle, not harsh.', null, 'Nobody\'s fighting to survive here.', 'Nature isn\'t the bad guy here.']);
+R(228, 'How does Steinbeck\'s description of the evening stillness reflect his larger themes?', ['It highlights beauty, solitude, and peace.', 'It critiques the industrialization of rural areas.', 'It shows the impending chaos of the characters\' lives.', 'It introduces a metaphor for struggle and perseverance.'], 0,
+  'Evening stillness = beauty, solitude, and peace.',
+  [null, 'No factories or industry in this passage.', 'The scene is the opposite of chaos.', 'It\'s about peace, not struggle.']);
+
+/* ---------- Unit: Key Terms (Section 4) ---------- */
+D('terms', TERMS.map(t => [t[0], t[1]]));
+
+/* =====================================================================
+   APP
+   ===================================================================== */
+const app = document.getElementById('app');
+const KEY = 'precomp-english-v1';
+let S = {p:{}, best:{}, sound:true, bestStreak:0};
+try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch (e) {}
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+
+const YES = ['W answer.', 'No cap, that\'s right.', 'You cooked. 🔥', 'Big brain move. 🧠', '+100 aura.', 'Certified W.', 'Lowkey genius.', 'Main character energy.', 'Easy dub.', 'Sheesh. Correct.', 'GOATed answer. 🐐', 'Straight facts.'];
+const NOPE = ['Not the move, chief.', 'L, but a learnable L.', 'Minus 10 aura. Earn it back.', 'Plot twist: nope.', 'Bro got cooked by grammar. 💀', 'So close. Not it though.', 'That\'s a fumble.', 'Nah. You\'ll get the next one.'];
+const STREAKS = {3:'On a heater 🔥', 5:'5 in a row. Unstoppable.', 7:'Grammar rizz unlocked 😎', 10:'10 straight. Sigma grindset.', 15:'15 in a row?! Absolute GOAT 🐐', 20:'20 straight. Teachers fear you.', 30:'30. Are you even human?'};
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const unitOf = id => UNITS.find(u => u.id === id);
+const clean = t => t.replace(/^[“‘"'(]+|[.,;:!?”’"')]+$/g, '');
+
+/* ---------- sound ---------- */
+let ac = null;
+function actx(){ const A = window.AudioContext || window.webkitAudioContext; if (!A) return null; if (!ac) ac = new A(); if (ac.state === 'suspended') ac.resume().catch(() => {}); return ac; }
+function tone(f, t, d, type, g){ const c = actx(); if (!c) return; const o = c.createOscillator(), v = c.createGain(); o.type = type || 'sine'; o.frequency.value = f;
+  const s = c.currentTime + t; v.gain.setValueAtTime(0.0001, s); v.gain.exponentialRampToValueAtTime(g || .12, s + .012); v.gain.exponentialRampToValueAtTime(0.0001, s + d);
+  o.connect(v).connect(c.destination); o.start(s); o.stop(s + d + .05); }
+function sfx(k){ if (!S.sound) return; try {
+  if (k === 'ok') { tone(660, 0, .12, 'triangle', .16); tone(990, .09, .2, 'triangle', .16); }
+  else if (k === 'no') { tone(220, 0, .16, 'sine', .14); tone(160, .12, .26, 'sine', .12); }
+  else if (k === 'up') { [523, 659, 784, 1047].forEach((f, i) => tone(f, i * .08, .14, 'square', .06)); }
+  else if (k === 'win') { [523, 659, 784, 1047, 1319, 1568].forEach((f, i) => tone(f, i * .09, .22, 'triangle', .13)); }
+} catch (e) {} }
+
+function toast(msg){ const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 1900); }
+function confetti(){ const cols = ['#E3A93B', '#9EE7F0', '#FFE27A', '#7FD3A0', '#E08672', '#A9B7DD'];
+  for (let i = 0; i < 60; i++) { const c = document.createElement('div'); c.className = 'confetti'; c.style.left = Math.random() * 100 + 'vw'; c.style.background = pick(cols);
+    c.style.animationDuration = (1.8 + Math.random() * 1.8) + 's'; c.style.animationDelay = (Math.random() * .5) + 's'; document.body.appendChild(c); setTimeout(() => c.remove(), 4500); } }
+
+/* ---------- sentence markup ---------- */
+function parse(s){ const out = []; let A = false, B = false;
+  s.split(' ').forEach(raw => { if (!raw) return;
+    if (raw.includes('[')) A = true; if (raw.includes('{')) B = true;
+    const cA = raw.includes(']'), cB = raw.includes('}');
+    out.push({t: raw.replace(/[\[\]{}]/g, ''), a:A, b:B}); if (cA) A = false; if (cB) B = false; });
+  return out; }
+/* group picked word indexes into phrases: neighbours join with a space */
+function phrases(idx){ const out = []; idx.slice().sort((a, b) => a - b).forEach(i => { const last = out[out.length - 1];
+  if (last && last.end === i - 1) { last.words.push(cur.toks[i].t); last.end = i; } else out.push({words:[cur.toks[i].t], end:i}); });
+  return out.map(p => clean(p.words.join(' '))); }
+const plain = s => s.replace(/[\[\]{}]/g, '');
+const setIdx = (toks, set) => toks.map((t, i) => (set === 'A' ? t.a : t.b) ? i : -1).filter(i => i >= 0);
+const setText = (toks, set) => setIdx(toks, set).map(i => toks[i].t).join(' ');
+
+/* ---------- HOME ---------- */
+function mastered(list){ return list.filter(q => S.p[q.id] && S.p[q.id].ok).length; }
+function home(){
+  window.scrollTo(0, 0);
+  const total = Q.length, m = mastered(Q), misses = Q.filter(q => S.p[q.id] && !S.p[q.id].ok).length;
+  const pct = Math.round(100 * m / total);
+  app.innerHTML = `
+  <div class="hero">
+    <div class="hero-top">
+      <div><h1>English Pre-Comp Study</h1><div class="sub">6th Grade · Pre-Comprehensive Exam · ${total} questions</div></div>
+      <button class="iconbtn" id="snd" aria-label="Sound on or off">${S.sound ? '🔊 Sound' : '🔇 Muted'}</button>
+    </div>
+    <div class="statrow">
+      <span class="badge">✅ ${m} mastered</span>
+      ${S.bestStreak ? `<span class="badge hot">🔥 Best streak ${S.bestStreak}</span>` : ''}
+    </div>
+    <div class="bigbar"><i style="width:${pct}%"></i></div>
+    <div class="bartext">${pct}% of the study guide locked in</div>
+  </div>
+  <div class="actions">
+    <button class="bigbtn mix" id="mix"><b>🎲 Mix it up</b><small>20 random questions</small></button>
+    <button class="bigbtn miss" id="miss" ${misses ? '' : 'disabled'}><b>🎯 Fix my misses</b><small>${misses ? misses + ' to fix' : 'Nothing to fix yet'}</small></button>
+  </div>
+  <section><h2>Pick a unit</h2><div id="units"></div>
+    <button class="unit" id="cheat"><span class="ic">📒</span><span><span class="nm">Cheat sheet</span><span class="meta" style="display:block">All the key terms with examples</span></span><span class="pct">›</span></button>
+  </section>
+  <footer>Every answer comes from the 6th Grade Pre-Comp Study Guide answer key. Item numbers match the paper guide.<br>
+    Progress saves on this device. <button class="linkbtn" id="reset">Reset progress</button></footer>`;
+  const box = document.getElementById('units');
+  UNITS.forEach(u => {
+    const list = Q.filter(q => q.u === u.id), mm = mastered(list), best = S.best[u.id];
+    const b = document.createElement('button'); b.className = 'unit';
+    b.innerHTML = `<span class="ic">${u.icon}</span><span><span class="nm">${u.name}</span><span class="meta" style="display:block">${u.sec} · ${list.length} questions</span><span class="ubar" style="display:block"><i style="width:${Math.round(100 * mm / list.length)}%"></i></span></span>
+      <span class="pct ${best === 100 ? 'top' : ''}">${best != null ? 'Best<br>' + best + '%' : 'Start ›'}</span>`;
+    b.onclick = () => start(list, u.name, u.id);
+    box.appendChild(b);
+  });
+  document.getElementById('snd').onclick = () => { S.sound = !S.sound; save(); if (S.sound) sfx('ok'); home(); };
+  document.getElementById('mix').onclick = () => start(shuffle(Q).slice(0, 20), 'Mix it up', null);
+  document.getElementById('miss').onclick = () => start(shuffle(Q.filter(q => S.p[q.id] && !S.p[q.id].ok)), 'Fix my misses', null);
+  document.getElementById('cheat').onclick = cheat;
+  document.getElementById('reset').onclick = () => { if (confirm('Reset all progress on this device?')) { S.p = {}; S.best = {}; S.bestStreak = 0; save(); home(); } };
+}
+
+/* ---------- QUIZ ---------- */
+let RUN = null, cur = null;
+function start(list, title, unit){ if (!list.length) return; RUN = {list, title, unit, i:0, right:0, streak:0, missed:[]}; showQ(); }
+
+function showQ(){
+  window.scrollTo(0, 0);
+  const q = RUN.list[RUN.i];
+  cur = {q, toks: q.s ? parse(q.s) : null, si:0, ok:true, sel:new Set(), locked:false, done:[], opts:null};
+  const u = unitOf(q.u);
+  const num = q.n != null && /^\d/.test(String(q.n)) ? ' · Study guide #' + String(q.n).replace(/[ab]$/, '') : '';
+  app.innerHTML = `
+  <div class="qtop">
+    <button class="x" id="quit" aria-label="Back to units">✕</button>
+    <div class="prog"><i style="width:${Math.round(100 * RUN.i / RUN.list.length)}%"></i></div>
+    <span class="count">${RUN.i + 1}/${RUN.list.length}</span>
+    <span class="streak">${RUN.streak >= 2 ? '🔥' + RUN.streak : ''}</span>
+  </div>
+  <div class="card">
+    <div class="label">${u.icon} ${u.name}${num}</div>
+    <div class="prompt" id="prompt"></div>
+    ${q.pass ? `<details class="passage" ${RUN.passOpen === false ? '' : 'open'} id="pass"><summary>📖 The passage (tap to show or hide)</summary><div>${PASSAGE.map(p => '<p>' + p + '</p>').join('')}</div></details>` : ''}
+    ${q.d ? `<div class="defbox">${esc(q.d)}</div>` : ''}
+    <div id="sent"></div>
+    <div id="legend"></div>
+    <div id="area"></div>
+    <div id="mini"></div>
+    <div id="fb"></div>
+  </div>
+  <div class="nextbar" id="nb"></div>`;
+  document.getElementById('quit').onclick = () => { if (RUN.i === 0 || confirm('Leave this round? Your answers so far are saved.')) home(); };
+  const pass = document.getElementById('pass'); if (pass) pass.ontoggle = () => { RUN.passOpen = pass.open; };
+  renderStep();
+}
+
+function hasTap(q){ return q.steps.some(s => s.k === 'tap' || s.k === 'part'); }
+function stepPrompt(q, st){
+  if (st.p) return st.p;
+  if (st.k === 'cat') return q.q || CAT[st.cat].p;
+  return q.q || '';
+}
+
+function drawSentence(mode){
+  const box = document.getElementById('sent'); if (!cur.toks) { box.innerHTML = ''; return; }
+  const q = cur.q, st = q.steps[cur.si];
+  box.className = 'sentence' + (q.quote ? ' quote' : '');
+  box.innerHTML = '';
+  cur.toks.forEach((tk, i) => {
+    const el = document.createElement(mode === 'tap' ? 'button' : 'span');
+    el.className = 'tk'; el.textContent = tk.t;
+    // reveal colors from finished steps
+    cur.done.forEach(d => { if (d.set === 'A' && tk.a) el.classList.add('hlA'); if (d.set === 'B' && tk.b) el.classList.add('hlB'); if (d.set === 'AB') { if (tk.a) el.classList.add('hlA'); if (tk.b) el.classList.add('hlB'); } });
+    if (mode === 'static' && st && st.k === 'cat' && !hasTap(q) && tk.a) el.classList.add('focus');
+    if (cur.marks && cur.marks[i]) el.classList.add(cur.marks[i]);
+    if (mode === 'tap') {
+      if (cur.sel.has(i)) el.classList.add('sel');
+      el.onclick = () => tapToken(i);
+    }
+    box.appendChild(el); box.appendChild(document.createTextNode(' '));
+  });
+}
+
+function drawLegend(){
+  const q = cur.q, el = document.getElementById('legend');
+  const labs = []; q.steps.forEach(s => { if (s.lab && (s.set === 'A' || s.k === 'part')) labs.push(['A', s.lab]); if (s.lab && s.set === 'B') labs.push(['B', s.lab]); if (s.lab2) labs.push(['B', s.lab2]); });
+  const shown = labs.filter(([set]) => cur.done.some(d => d.set === set || d.set === 'AB'));
+  el.innerHTML = shown.length ? '<div class="legend">' + shown.map(([set, l]) => `<span><i style="background:var(--hl${set})"></i>${l}</span>`).join('') + '</div>' : '';
+}
+
+function renderStep(){
+  const q = cur.q, st = q.steps[cur.si];
+  cur.sel = new Set(); cur.marks = null; cur.locked = false;
+  document.getElementById('prompt').textContent = stepPrompt(q, st);
+  document.getElementById('mini').innerHTML = '';
+  const area = document.getElementById('area'), nb = document.getElementById('nb');
+  nb.innerHTML = ''; drawLegend();
+  if (st.k === 'tap') {
+    const tgt = tapTargets(st);
+    drawSentence('tap');
+    area.innerHTML = `<p class="steptext">${q.steps.length > 1 ? 'Step ' + (cur.si + 1) + ' of ' + q.steps.length + ' · ' : ''}${tgt.length > 1 ? 'Pick ' + tgt.length + ' words.' : 'Tap 1 word.'}</p>`;
+    if (tgt.length > 1) { nb.innerHTML = `<button class="next go" id="chk" disabled>Check</button>`; document.getElementById('chk').onclick = checkTap; }
+    return;
+  }
+  drawSentence('static');
+  let opts;
+  if (st.k === 'cat') opts = CAT[st.cat].o.map(o => ({t:o, ok: [].concat(st.a).includes(o)}));
+  else if (st.k === 'part') { const a = setText(cur.toks, 'A'), b = setText(cur.toks, 'B'); const first = cur.toks.findIndex(t => t.a || t.b); const aFirst = cur.toks[first].a;
+    opts = (aFirst ? [['A', a], ['B', b]] : [['B', b], ['A', a]]).map(([set, t]) => ({t, ok: set === st.ans, set})); }
+  else if (st.k === 'mc') opts = st.c.map((t, i) => ({t, ok: [].concat(st.a).includes(i), no: st.no && st.no[i]}));
+  else if (st.k === 'def') { const others = shuffle(st.pool.filter(p => p[0] !== st.term)).slice(0, 3); opts = shuffle([st.pool.find(p => p[0] === st.term)].concat(others)).map(p => ({t:p[0], ok:p[0] === st.term, def:p[1]})); }
+  else if (st.k === 'multi') opts = st.c.map((t, i) => ({t, ok: st.a.includes(i), no: st.no && st.no[i]}));
+  cur.opts = opts;
+  const grid = (st.k === 'cat' && opts.length > 3 && opts.every(o => o.t.length < 22)) || (st.k === 'multi');
+  const letters = st.k === 'mc' || st.k === 'def';
+  area.innerHTML = `${q.steps.length > 1 ? `<p class="steptext">Step ${cur.si + 1} of ${q.steps.length}</p>` : ''}${st.k === 'multi' ? '<p class="steptext">Tap all that apply, then Check.</p>' : ''}<div class="choices ${grid ? 'grid' : ''}" id="ch"></div>`;
+  const ch = document.getElementById('ch');
+  opts.forEach((o, i) => { const b = document.createElement('button'); b.className = 'ch';
+    b.innerHTML = (letters ? `<span class="ltr">${'ABCDEFGH'[i]}</span>` : '') + `<span>${esc(o.t)}</span>`;
+    b.onclick = () => st.k === 'multi' ? toggleMulti(i, b) : choose(i); ch.appendChild(b); });
+  if (st.k === 'multi') { nb.innerHTML = `<button class="next go" id="chk">Check</button>`; document.getElementById('chk').onclick = checkMulti; cur.msel = new Set(); }
+}
+
+function tapTargets(st){ const idx = setIdx(cur.toks, st.set); return st.last ? [idx[idx.length - 1]] : idx; }
+function tapToken(i){
+  if (cur.locked) return;
+  const st = cur.q.steps[cur.si], tgt = tapTargets(st);
+  if (tgt.length === 1) { cur.sel = new Set([i]); checkTap(); return; }
+  if (cur.sel.has(i)) cur.sel.delete(i); else cur.sel.add(i);
+  drawSentence('tap');
+  const chk = document.getElementById('chk'); if (chk) { chk.disabled = cur.sel.size === 0; chk.textContent = cur.sel.size ? `Check (${cur.sel.size} picked)` : 'Check'; }
+}
+function checkTap(){
+  if (cur.locked) return; cur.locked = true;
+  const st = cur.q.steps[cur.si], tgt = new Set(tapTargets(st));
+  const ok = tgt.size === cur.sel.size && [...tgt].every(i => cur.sel.has(i));
+  const marks = {}; cur.toks.forEach((t, i) => { if (tgt.has(i) && cur.sel.has(i)) marks[i] = 'right'; else if (tgt.has(i)) marks[i] = 'missed'; else if (cur.sel.has(i)) marks[i] = 'wrong'; });
+  cur.done.push({set: st.last ? 'AB' : st.set});
+  cur.marks = marks; drawSentence('static'); drawLegend();
+  const words = phrases([...tgt]);
+  const detail = st.last ? `The complete subject ends at "${esc(words[0])}".` : `${words.length > 1 ? (st.labs || st.lab + 's') : st.lab}: <b>${words.map(esc).join(', ')}</b>`;
+  stepDone(ok, detail);
+}
+function choose(i){
+  if (cur.locked) return; cur.locked = true;
+  const st = cur.q.steps[cur.si], o = cur.opts[i];
+  const btns = [...document.querySelectorAll('#ch .ch')];
+  btns.forEach((b, j) => { b.disabled = true; if (cur.opts[j].ok) b.classList.add('right'); else if (j === i) b.classList.add('wrong'); else b.classList.add('dim'); });
+  let hint = '';
+  if (!o.ok) {
+    if (st.k === 'cat') hint = `<b>${esc(o.t)}</b>: ${CAT[st.cat].h[o.t]}`;
+    else if (st.k === 'def') hint = `<b>${esc(o.t)}</b> means: ${esc(o.def)}`;
+    else if (o.no) hint = esc(o.no);
+  }
+  if (st.k === 'part') { cur.done.push({set:'AB'}); drawSentence('static'); drawLegend(); }
+  stepDone(o.ok, hint);
+}
+function toggleMulti(i, b){ if (cur.locked) return; if (cur.msel.has(i)) { cur.msel.delete(i); b.classList.remove('on'); } else { cur.msel.add(i); b.classList.add('on'); } }
+function checkMulti(){
+  if (cur.locked) return; cur.locked = true;
+  const st = cur.q.steps[cur.si];
+  const ok = st.a.length === cur.msel.size && st.a.every(i => cur.msel.has(i));
+  const btns = [...document.querySelectorAll('#ch .ch')];
+  btns.forEach((b, j) => { b.disabled = true; b.classList.remove('on'); if (cur.opts[j].ok) b.classList.add('right'); else if (cur.msel.has(j)) b.classList.add('wrong'); else b.classList.add('dim'); });
+  const hints = [...cur.msel].filter(j => !cur.opts[j].ok && cur.opts[j].no).map(j => esc(cur.opts[j].no));
+  stepDone(ok, hints.join(' '));
+}
+
+function stepDone(ok, hint){
+  const q = cur.q, last = cur.si === q.steps.length - 1;
+  if (!ok) cur.ok = false;
+  const nb = document.getElementById('nb');
+  if (!last) {
+    document.getElementById('mini').innerHTML = `<div class="minifb ${ok ? 'ok' : 'no'}">${ok ? '✓ Nice. ' : '✗ Not quite. '}${hint || ''}</div>`;
+    sfx(ok ? 'ok' : 'no');
+    nb.innerHTML = `<button class="next ${ok ? 'go' : ''}" id="nx">Next step ›</button>`;
+    const go = () => { cur.si++; renderStep(); };
+    document.getElementById('nx').onclick = go;
+    return;
+  }
+  finishQ(hint);
+}
+
+function finishQ(hint){
+  const q = cur.q, ok = cur.ok;
+  const prev = S.p[q.id] || {n:0, r:0};
+  S.p[q.id] = {ok, n: prev.n + 1, r: prev.r + (ok ? 1 : 0)};
+  let streakMsg = '';
+  if (ok) { RUN.right++; RUN.streak++; if (RUN.streak > (S.bestStreak || 0)) S.bestStreak = RUN.streak; streakMsg = STREAKS[RUN.streak] || ''; }
+  else { RUN.streak = 0; RUN.missed.push(q); }
+  save();
+  const st = document.querySelector('.qtop .streak'); if (st) st.textContent = RUN.streak >= 2 ? '🔥' + RUN.streak : '';
+  if (streakMsg) { sfx('up'); toast(streakMsg); } else sfx(ok ? 'ok' : 'no');
+  document.getElementById('mini').innerHTML = '';
+  const why = q.why ? `<p>${q.why}</p>` : '';
+  document.getElementById('fb').innerHTML = `<div class="fb ${ok ? 'ok' : 'no'}">
+      <div class="ttl">${ok ? pick(YES) : pick(NOPE)}</div>
+      ${!ok && hint ? `<p class="hint">${hint}</p>` : ''}
+      ${ok && hint && q.steps[cur.si].k === 'tap' ? `<p class="hint">${hint}</p>` : ''}
+      ${why}
+      ${q.knote ? `<div class="knote">📝 ${esc(q.knote)}</div>` : ''}
+    </div>`;
+  const lastQ = RUN.i === RUN.list.length - 1;
+  document.getElementById('nb').innerHTML = `<button class="next go" id="nx">${lastQ ? 'See my score 🏁' : 'Next question ›'}</button>`;
+  document.getElementById('nx').onclick = nextQ;
+  const fb = document.getElementById('fb'); if (fb.getBoundingClientRect().bottom > window.innerHeight - 80) fb.scrollIntoView({behavior:'smooth', block:'center'});
+}
+function nextQ(){ RUN.i++; if (RUN.i >= RUN.list.length) results(); else showQ(); }
+
+function results(){
+  window.scrollTo(0, 0);
+  const n = RUN.list.length, pct = Math.round(100 * RUN.right / n);
+  if (RUN.unit) { S.best[RUN.unit] = Math.max(S.best[RUN.unit] || 0, pct); save(); }
+  const [emo, msg] = pct === 100 ? ['🐐', 'Flawless. Absolute GOAT.'] : pct >= 80 ? ['🔥', 'You cooked. Comp-ready energy.'] : pct >= 60 ? ['💪', 'Solid. Run back your misses to level up.'] : ['🧠', 'Warm-up round. Run it back, you got this.'];
+  app.innerHTML = `<div class="hero" style="padding-bottom:22px"><h1>${esc(RUN.title)}</h1><div class="sub">Round complete</div></div>
+    <div class="result"><div class="big">${emo}</div><div class="score">${RUN.right} / ${n}</div><div class="msg">${pct}% · ${msg}</div></div>
+    <div class="btncol">
+      ${RUN.missed.length ? `<button class="next go" id="again">🎯 Run back my ${RUN.missed.length} miss${RUN.missed.length === 1 ? '' : 'es'}</button>` : ''}
+      <button class="next" id="back">Back to all units</button>
+    </div>`;
+  if (pct >= 80) { sfx('win'); confetti(); } else sfx('up');
+  const missed = RUN.missed.slice(), title = RUN.title;
+  const again = document.getElementById('again'); if (again) again.onclick = () => start(missed, title + ': misses', null);
+  document.getElementById('back').onclick = home;
+}
+
+/* ---------- cheat sheet ---------- */
+function cheat(){
+  window.scrollTo(0, 0);
+  app.innerHTML = `<div class="qtop"><button class="x" id="quit" aria-label="Back">✕</button><span style="font-weight:800">📒 Cheat sheet</span></div>
+    <section><input class="search" id="find" placeholder="Search a term (like adverb or clause)" autocomplete="off"><div id="list"></div></section>`;
+  document.getElementById('quit').onclick = home;
+  const list = document.getElementById('list');
+  const all = TERMS.concat([
+    ['ISHAMPOO', 'Idiom, Simile, Hyperbole, Alliteration, Metaphor, Personification, Onomatopoeia, Oxymoron.', 'The 8 types of figurative language.'],
+    ['STEAL', 'Says, Thinks, Effect on others, Actions, Looks.', 'The clues for indirect characterization.'],
+    ['FANBOYS', 'For, And, Nor, But, Or, Yet, So.', 'The coordinating conjunctions.']
+  ]);
+  const draw = f => { f = (f || '').toLowerCase();
+    list.innerHTML = all.filter(t => !f || (t[0] + ' ' + t[1]).toLowerCase().includes(f)).map(t => `<div class="term"><b>${esc(t[0])}</b><p>${esc(t[1])}</p><p class="ex">${esc(t[2])}</p></div>`).join('') || '<p class="steptext">No match. Try another word.</p>'; };
+  draw(''); document.getElementById('find').oninput = e => draw(e.target.value);
+}
+
+/* ---------- keyboard: 1 to 8 pick, Enter = next/check ---------- */
+document.addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT') return;
+  if (e.key === 'Enter') { const b = document.getElementById('nx') || document.getElementById('chk'); if (b && !b.disabled) { e.preventDefault(); b.click(); } return; }
+  const n = parseInt(e.key, 10); if (n >= 1 && n <= 9) { const bs = document.querySelectorAll('#ch .ch'); if (bs[n - 1] && !bs[n - 1].disabled) bs[n - 1].click(); }
+});
+
+home();
+</script>
+</body>
+</html>
