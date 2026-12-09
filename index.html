@@ -185,6 +185,7 @@ button.tk:hover{background:var(--yellow-bg)}
 .switch.on .knob{background:var(--good)}
 .switch.on .knob::after{left:21px}
 .bigbtn.quick{background:var(--yellow-bg);border:1px solid var(--yellow-line);grid-column:1/-1;min-height:70px}
+.bigbtn.retest{background:var(--red-bg);border:1px solid var(--red);grid-column:1/-1;min-height:64px}
 .confetti{position:fixed;top:-20px;width:10px;height:14px;border-radius:2px;z-index:30;pointer-events:none;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 @media (prefers-reduced-motion:reduce){.confetti{display:none}.toast{animation:none}.fc{transition:none}}
@@ -788,6 +789,7 @@ function home(){
   </div>
   <div class="actions">
     <button class="bigbtn quick" id="quick"><b>⚡ Quick 20: my weak spots</b><small>${misses ? 'Starts with the ' + misses + ' question' + (misses === 1 ? '' : 's') + ' you missed' : 'No misses yet, so 20 to warm up'}</small></button>
+    ${misses ? `<button class="bigbtn retest" id="retest"><b>🎯 Retest my misses (${misses})</b><small>Every question you've missed. Each one drops off when you get it right.</small></button>` : ''}
     <button class="bigbtn miss" id="cards"><b>🃏 Flashcards</b><small>${known ? known + ' cards known' : 'Tap to flip'}</small></button>
     <button class="bigbtn miss" id="mix"><b>🎲 Mix it up</b><small>20 random questions</small></button>
   </div>
@@ -810,6 +812,7 @@ function home(){
   document.getElementById('snd').onclick = () => { S.sound = !S.sound; save(); if (S.sound) sfx('ok'); home(); };
   document.getElementById('mix').onclick = () => start(shuffle(Q).slice(0, 20), 'Mix it up', null);
   document.getElementById('quick').onclick = quick20;
+  const rt = document.getElementById('retest'); if (rt) rt.onclick = () => start(shuffle(Q.filter(q => S.p[q.id] && !S.p[q.id].ok)), 'Retest my misses', null);
   document.getElementById('cards').onclick = flashHome;
   document.getElementById('cheat').onclick = cheat;
   weakCard();
