@@ -147,9 +147,46 @@ button.tk:hover{background:var(--yellow-bg)}
 .term p{margin:4px 0 0;font-size:.95rem}
 .term .ex{color:var(--ink-soft);font-style:italic;font-size:.9rem}
 
+/* weak spots + scoreboard */
+.ubar i.mid{background:var(--yellow-line)}
+.ubar i.low{background:var(--red)}
+.unit .pct.good{color:var(--good)}
+.unit .pct.mid{color:var(--yellow)}
+.unit .pct.low{color:var(--red)}
+.weak{background:var(--card);border:1px solid var(--rule);border-radius:16px;margin:0 16px 16px;padding:14px 10px 8px}
+.weak .unit{border-color:var(--rule);background:var(--paper);margin-bottom:8px;padding:10px 12px;grid-template-columns:32px 1fr auto;gap:10px}
+.weak .unit .pct{white-space:nowrap}
+.weak .allgood{color:var(--ink-soft);margin:0 0 8px}
+.boardlink{display:block;margin:4px auto 2px;font-size:.9rem;font-weight:700}
+.keyrow{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.8rem;color:var(--ink-soft);margin:0 0 14px}
+.keyrow span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:12px;height:12px;border-radius:50%;display:inline-block}
+.dot.low{background:var(--red)} .dot.mid{background:var(--yellow-line)} .dot.good{background:var(--good)}
+/* flashcards */
+.fcwrap{perspective:1200px;margin:14px 16px}
+.fc{position:relative;display:block;width:100%;height:min(52vh,400px);min-height:280px;border:none;background:none;padding:0;cursor:pointer;transform-style:preserve-3d;transition:transform .45s cubic-bezier(.3,.7,.3,1);color:inherit}
+.fc.flipped{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:26px 22px;text-align:center;box-shadow:0 10px 26px var(--shadow);overflow:auto}
+.face.front{background:var(--chalkboard);color:var(--chalk-ink)}
+.face.back{background:var(--card);border:2px solid var(--yellow-line);color:var(--ink);transform:rotateY(180deg)}
+.face .tag{font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;opacity:.7}
+.face .big{font-family:'Kalam',cursive;font-weight:700;font-size:2.1rem;line-height:1.15;text-wrap:balance}
+.face .def{font-size:1.2rem;font-weight:700;line-height:1.4;text-wrap:pretty}
+.face .ex{font-size:.98rem;font-style:italic;color:var(--ink-soft)}
+.face.front .ex{color:#C9CFC5}
+.face .tapnote{font-size:.82rem;opacity:.65;margin-top:8px}
+.fcbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 16px}
+.fcbtns .next{padding:15px 8px}
+.fchelp{text-align:center;color:var(--ink-soft);font-size:.92rem;margin:2px 16px 12px;min-height:1.3em}
+.switch{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:12px 14px;margin-bottom:12px;font-weight:700;cursor:pointer;width:100%;color:var(--ink);text-align:left}
+.switch .knob{margin-left:auto;width:44px;height:26px;border-radius:99px;background:var(--rule);position:relative;flex:0 0 auto;transition:background .2s}
+.switch .knob::after{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .2s}
+.switch.on .knob{background:var(--good)}
+.switch.on .knob::after{left:21px}
+.bigbtn.quick{background:var(--yellow-bg);border:1px solid var(--yellow-line);grid-column:1/-1;min-height:70px}
 .confetti{position:fixed;top:-20px;width:10px;height:14px;border-radius:2px;z-index:30;pointer-events:none;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
-@media (prefers-reduced-motion:reduce){.confetti{display:none}.toast{animation:none}}
+@media (prefers-reduced-motion:reduce){.confetti{display:none}.toast{animation:none}.fc{transition:none}}
 @media (max-width:420px){.hero h1{font-size:1.8rem}.actions{grid-template-columns:1fr 1fr}}
 </style>
 </head>
@@ -177,7 +214,7 @@ const UNITS = [
   {id:'story',  name:'Story Elements & Plot',           icon:'📈', sec:'Parts Y, Z, AA'},
   {id:'char',   name:'Characters, Genres & POV',        icon:'🎭', sec:'Parts BB, CC, DD, EE'},
   {id:'read',   name:'Reading: Of Mice and Men',        icon:'📖', sec:'Section 3'},
-  {id:'terms',  name:'Key Terms Flashcards',            icon:'🃏', sec:'Section 4'}
+  {id:'terms',  name:'Key Terms Quiz',                  icon:'🃏', sec:'Section 4'}
 ];
 
 const CAT = {
@@ -690,8 +727,23 @@ function sfx(k){ if (!S.sound) return; try {
   if (k === 'ok') { tone(660, 0, .12, 'triangle', .16); tone(990, .09, .2, 'triangle', .16); }
   else if (k === 'no') { tone(220, 0, .16, 'sine', .14); tone(160, .12, .26, 'sine', .12); }
   else if (k === 'up') { [523, 659, 784, 1047].forEach((f, i) => tone(f, i * .08, .14, 'square', .06)); }
+  else if (k === 'flip') flipSound();
   else if (k === 'win') { [523, 659, 784, 1047, 1319, 1568].forEach((f, i) => tone(f, i * .09, .22, 'triangle', .13)); }
 } catch (e) {} }
+
+/* page flip: a paper swish that rises, then a soft flap as the page lands */
+function noiseBuf(c, sec){ const len = Math.floor(c.sampleRate * sec), b = c.createBuffer(1, len, c.sampleRate), d = b.getChannelData(0);
+  for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1; return b; }
+function flipSound(){ const c = actx(); if (!c) return; const t = c.currentTime;
+  const s = c.createBufferSource(); s.buffer = noiseBuf(c, .3);
+  const bp = c.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = .9;
+  bp.frequency.setValueAtTime(700, t); bp.frequency.exponentialRampToValueAtTime(3600, t + .2);
+  const g = c.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(.2, t + .09); g.gain.exponentialRampToValueAtTime(0.0001, t + .24);
+  s.connect(bp).connect(g).connect(c.destination); s.start(t); s.stop(t + .3);
+  const f = c.createBufferSource(); f.buffer = noiseBuf(c, .1);
+  const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1400;
+  const fg = c.createGain(); fg.gain.setValueAtTime(0.0001, t + .2); fg.gain.exponentialRampToValueAtTime(.32, t + .205); fg.gain.exponentialRampToValueAtTime(0.0001, t + .28);
+  f.connect(lp).connect(fg).connect(c.destination); f.start(t + .2); f.stop(t + .3); }
 
 function toast(msg){ const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 1900); }
 function confetti(){ const cols = ['#E3A93B', '#9EE7F0', '#FFE27A', '#7FD3A0', '#E08672', '#A9B7DD'];
@@ -718,6 +770,7 @@ function mastered(list){ return list.filter(q => S.p[q.id] && S.p[q.id].ok).leng
 function home(){
   window.scrollTo(0, 0);
   const total = Q.length, m = mastered(Q), misses = Q.filter(q => S.p[q.id] && !S.p[q.id].ok).length;
+  const known = Object.keys(S.fc || {}).length;
   const pct = Math.round(100 * m / total);
   app.innerHTML = `
   <div class="hero">
@@ -733,9 +786,11 @@ function home(){
     <div class="bartext">${pct}% of the study guide locked in</div>
   </div>
   <div class="actions">
-    <button class="bigbtn mix" id="mix"><b>🎲 Mix it up</b><small>20 random questions</small></button>
-    <button class="bigbtn miss" id="miss" ${misses ? '' : 'disabled'}><b>🎯 Fix my misses</b><small>${misses ? misses + ' to fix' : 'Nothing to fix yet'}</small></button>
+    <button class="bigbtn quick" id="quick"><b>⚡ Quick 20: my weak spots</b><small>${misses ? 'Starts with the ' + misses + ' question' + (misses === 1 ? '' : 's') + ' you missed' : 'No misses yet, so 20 to warm up'}</small></button>
+    <button class="bigbtn miss" id="cards"><b>🃏 Flashcards</b><small>${known ? known + ' cards known' : 'Tap to flip'}</small></button>
+    <button class="bigbtn miss" id="mix"><b>🎲 Mix it up</b><small>20 random questions</small></button>
   </div>
+  <div class="weak" id="weak"></div>
   <section><h2>Pick a unit</h2><div id="units"></div>
     <button class="unit" id="cheat"><span class="ic">📒</span><span><span class="nm">Cheat sheet</span><span class="meta" style="display:block">All the key terms with examples</span></span><span class="pct">›</span></button>
   </section>
@@ -752,9 +807,11 @@ function home(){
   });
   document.getElementById('snd').onclick = () => { S.sound = !S.sound; save(); if (S.sound) sfx('ok'); home(); };
   document.getElementById('mix').onclick = () => start(shuffle(Q).slice(0, 20), 'Mix it up', null);
-  document.getElementById('miss').onclick = () => start(shuffle(Q.filter(q => S.p[q.id] && !S.p[q.id].ok)), 'Fix my misses', null);
+  document.getElementById('quick').onclick = quick20;
+  document.getElementById('cards').onclick = flashHome;
   document.getElementById('cheat').onclick = cheat;
-  document.getElementById('reset').onclick = () => { if (confirm('Reset all progress on this device?')) { S.p = {}; S.best = {}; S.bestStreak = 0; save(); home(); } };
+  weakCard();
+  document.getElementById('reset').onclick = () => { if (confirm('Reset all progress on this device?')) { S.p = {}; S.best = {}; S.bestStreak = 0; S.fc = {}; save(); home(); } };
 }
 
 /* ---------- QUIZ ---------- */
@@ -961,6 +1018,142 @@ function results(){
   document.getElementById('back').onclick = home;
 }
 
+/* ---------- quick 20: misses first (most missed on top), then shaky, then new ---------- */
+function weakOrder(pool){
+  const tried = pool.filter(q => S.p[q.id]);
+  const wrongs = q => S.p[q.id].n - S.p[q.id].r;
+  const missed = shuffle(tried.filter(q => !S.p[q.id].ok)).sort((a, b) => wrongs(b) - wrongs(a));
+  const shaky = shuffle(tried.filter(q => S.p[q.id].ok && S.p[q.id].r < S.p[q.id].n));
+  const fresh = shuffle(pool.filter(q => !S.p[q.id]));
+  const rest = shuffle(tried.filter(q => S.p[q.id].ok && S.p[q.id].r === S.p[q.id].n));
+  return [].concat(missed, shaky, fresh, rest);
+}
+function quick20(){ start(shuffle(weakOrder(Q).slice(0, 20)), 'Quick 20', null); }
+
+/* ---------- weak spots: accuracy per unit ---------- */
+function unitStat(u){
+  const list = Q.filter(q => q.u === u.id), tried = list.filter(q => S.p[q.id]);
+  const n = tried.reduce((s, q) => s + S.p[q.id].n, 0), r = tried.reduce((s, q) => s + S.p[q.id].r, 0);
+  return {u, list, tried: tried.length, n, missed: tried.filter(q => !S.p[q.id].ok).length, acc: n ? Math.round(100 * r / n) : null};
+}
+const level = a => a >= 85 ? 'good' : a >= 65 ? 'mid' : 'low';
+function practiceUnit(st){ start(shuffle(weakOrder(st.list).slice(0, 10)), 'Fix it: ' + st.u.name, null); }
+function statRow(st, right, short){
+  const b = document.createElement('button'); b.className = 'unit';
+  const meta = st.n ? `${st.acc}% right · ${st.missed ? st.missed + ' missed' : 'no misses'}${short ? '' : ' · ' + st.tried + ' of ' + st.list.length + ' tried'}` : `${st.list.length} questions · not started yet`;
+  b.innerHTML = `<span class="ic">${st.u.icon}</span><span><span class="nm">${st.u.name}</span><span class="meta" style="display:block">${meta}</span>
+    <span class="ubar" style="display:block"><i class="${st.n ? level(st.acc) : ''}" style="width:${st.n ? st.acc : 0}%"></i></span></span><span class="pct ${st.n ? level(st.acc) : ''}">${right}</span>`;
+  b.onclick = () => st.n ? practiceUnit(st) : start(st.list, st.u.name, st.u.id);
+  return b;
+}
+function weakCard(){
+  const box = document.getElementById('weak'); if (!box) return;
+  const tried = UNITS.map(unitStat).filter(st => st.n);
+  if (!tried.length) { box.remove(); return; }
+  const weak = tried.filter(st => st.n >= 3 && st.acc < 85).sort((a, b) => a.acc - b.acc).slice(0, 3);
+  box.innerHTML = `<h2>🎯 Work on these</h2>${weak.length ? '' : '<p class="allgood">Nothing under 85% right now. Clean. 😎</p>'}<div id="weakrows"></div>
+    <button class="linkbtn boardlink" id="board">📊 See my full scoreboard</button>`;
+  const rows = document.getElementById('weakrows');
+  weak.forEach(st => rows.appendChild(statRow(st, 'Fix it ›', true)));
+  document.getElementById('board').onclick = board;
+}
+function board(){
+  window.scrollTo(0, 0);
+  const all = UNITS.map(unitStat), tried = all.filter(st => st.n).sort((a, b) => a.acc - b.acc), fresh = all.filter(st => !st.n);
+  app.innerHTML = `<div class="qtop"><button class="x" id="quit" aria-label="Back">✕</button><span style="font-weight:800">📊 My scoreboard</span></div>
+    <section><p class="steptext">How often you get each unit right. Lowest is on top, so start there. Tap a unit to practice it.</p>
+    <div class="keyrow"><span><i class="dot low"></i>Needs work: under 65%</span><span><i class="dot mid"></i>Getting there: 65 to 84%</span><span><i class="dot good"></i>Locked in: 85% and up</span></div>
+    <div id="rows"></div></section>`;
+  document.getElementById('quit').onclick = home;
+  const rows = document.getElementById('rows');
+  tried.forEach(st => rows.appendChild(statRow(st, st.acc + '%')));
+  fresh.forEach(st => rows.appendChild(statRow(st, 'Start ›')));
+}
+
+/* ---------- flashcards ---------- */
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+function exampleFor(cat, o){ const q = Q.find(x => x.steps[0].k === 'cat' && x.steps[0].cat === cat && [].concat(x.steps[0].a)[0] === o); return q ? plain(q.s) : ''; }
+function defCards(units){ return Q.filter(q => units.includes(q.u) && q.steps[0].k === 'def').map(q => ({f:q.term, b:q.d})); }
+const DECKS = [
+  {id:'terms', name:'Grammar key terms', icon:'📘', cards: TERMS.map(t => ({f:t[0], b:t[1], ex:t[2]}))},
+  {id:'basics', name:'Nouns, clauses & sentences', icon:'🧱', cards: defCards(['nouns', 'clause', 'sent', 'pron', 'app']).concat([{f:'FANBOYS', b:'For, And, Nor, But, Or, Yet, So.', ex:'The coordinating conjunctions.'}])},
+  {id:'types', name:'Types of verbs, adverbs, adjectives & pronouns', icon:'🎨', cards: [].concat(
+    CAT.VERB.o.map(o => ({f:o + ' verb', b:cap(CAT.VERB.h[o]), ex:exampleFor('VERB', o)})),
+    CAT.ADV.o.map(o => ({f:'Adverb of ' + o, b:cap(CAT.ADV.h[o]), ex:exampleFor('ADV', o)})),
+    CAT.ADJ.o.map(o => ({f:o + ' adjective', b:cap(CAT.ADJ.h[o]), ex:exampleFor('ADJ', o)})),
+    CAT.PRON.o.map(o => ({f:o + ' pronoun', b:cap(CAT.PRON.h[o]), ex:exampleFor('PRON', o)})))},
+  {id:'fig', name:'Figurative language', icon:'🌶️', cards: [{f:'ISHAMPOO', b:'Idiom, Simile, Hyperbole, Alliteration, Metaphor, Personification, Onomatopoeia, Oxymoron.', ex:'The 8 types of figurative language.'}]
+    .concat(CAT.FIG.o.map(o => ({f:o, b:cap(CAT.FIG.h[o]), ex:exampleFor('FIG', o)})))},
+  {id:'story', name:'Story elements & plot', icon:'📈', cards: defCards(['story'])},
+  {id:'char', name:'Characters & point of view', icon:'🎭', cards: defCards(['char']).concat([{f:'STEAL', b:'Says, Thinks, Effect on others, Actions, Looks.', ex:'The 5 clues for indirect characterization.'}],
+    CAT.POV.o.map(o => ({f:o + ' point of view', b:cap(CAT.POV.h[o])})))}
+];
+DECKS.forEach(d => d.cards.forEach(c => { c.id = d.id + ':' + c.f; }));
+DECKS.unshift({id:'all', name:'All decks mixed', icon:'🔀', cards: DECKS.flatMap(d => d.cards)});
+
+let FC = null;
+function flashHome(){
+  window.scrollTo(0, 0); S.fc = S.fc || {};
+  app.innerHTML = `<div class="qtop"><button class="x" id="quit" aria-label="Back">✕</button><span style="font-weight:800">🃏 Flashcards</span></div>
+    <section><p class="steptext">Tap a card to flip it. Then tap <b>Got it</b> or <b>Still learning</b>. Cards you know step aside so you can focus on the rest.</p>
+    <button class="switch ${S.fcRev ? 'on' : ''}" id="rev"><span>Show the definition first</span><span class="knob"></span></button>
+    <div id="decks"></div></section>`;
+  document.getElementById('quit').onclick = home;
+  document.getElementById('rev').onclick = () => { S.fcRev = !S.fcRev; save(); flashHome(); };
+  const box = document.getElementById('decks');
+  DECKS.forEach(d => {
+    const known = d.cards.filter(c => S.fc[c.id]).length, all = known === d.cards.length;
+    const b = document.createElement('button'); b.className = 'unit';
+    b.innerHTML = `<span class="ic">${d.icon}</span><span><span class="nm">${d.name}</span><span class="meta" style="display:block">${d.cards.length} cards · ${known} known</span><span class="ubar" style="display:block"><i style="width:${Math.round(100 * known / d.cards.length)}%"></i></span></span>
+      <span class="pct ${all ? 'top' : ''}">${all ? 'All<br>known' : 'Study ›'}</span>`;
+    b.onclick = () => studyDeck(d); box.appendChild(b);
+  });
+}
+function studyDeck(d){
+  S.fc = S.fc || {};
+  let cards = d.cards.filter(c => !S.fc[c.id]);
+  if (!cards.length) { d.cards.forEach(c => { delete S.fc[c.id]; }); save(); cards = d.cards.slice(); }
+  FC = {d, queue: shuffle(cards), total: cards.length, got: 0, flipped: false};
+  showCard();
+}
+function cardSide(c, side){
+  return side === 'term'
+    ? `<div class="tag">Term</div><div class="big">${esc(c.f)}</div>`
+    : `<div class="tag">Definition</div><div class="def">${esc(c.b)}</div>${c.ex ? `<div class="ex">${esc(c.ex)}</div>` : ''}`;
+}
+function showCard(){
+  window.scrollTo(0, 0);
+  if (!FC.queue.length) return fcDone();
+  const c = FC.queue[0], rev = !!S.fcRev; FC.flipped = false;
+  app.innerHTML = `<div class="qtop"><button class="x" id="quit" aria-label="Back to flashcards">✕</button>
+      <div class="prog"><i style="width:${Math.round(100 * FC.got / FC.total)}%"></i></div><span class="count">${FC.queue.length} left</span></div>
+    <div class="label" style="margin:14px 16px 0">${FC.d.icon} ${esc(FC.d.name)}</div>
+    <div class="fcwrap"><button class="fc" id="card" aria-label="Flip the card">
+      <div class="face front">${cardSide(c, rev ? 'def' : 'term')}<div class="tapnote">Tap to flip</div></div>
+      <div class="face back">${cardSide(c, rev ? 'term' : 'def')}</div></button></div>
+    <p class="fchelp" id="help">Say it in your head, then flip.</p>
+    <div class="fcbtns" id="fcb" style="visibility:hidden"><button class="next" id="again">😅 Still learning</button><button class="next go" id="got">✅ Got it</button></div>`;
+  document.getElementById('quit').onclick = flashHome;
+  document.getElementById('card').onclick = flipCard;
+  document.getElementById('got').onclick = () => { S.fc[c.id] = 1; save(); FC.got++; FC.queue.shift(); sfx('ok'); showCard(); };
+  document.getElementById('again').onclick = () => { delete S.fc[c.id]; save(); FC.queue.push(FC.queue.shift()); showCard(); };
+}
+function flipCard(){
+  FC.flipped = !FC.flipped; sfx('flip');
+  document.getElementById('card').classList.toggle('flipped', FC.flipped);
+  if (FC.flipped) { document.getElementById('fcb').style.visibility = 'visible'; document.getElementById('help').textContent = 'Did you know it? Be honest 😤'; }
+}
+function fcDone(){
+  window.scrollTo(0, 0);
+  app.innerHTML = `<div class="hero" style="padding-bottom:22px"><h1>${esc(FC.d.name)}</h1><div class="sub">Flashcards</div></div>
+    <div class="result"><div class="big">🐐</div><div class="score">Deck cleared!</div><div class="msg">All ${FC.total} card${FC.total === 1 ? '' : 's'} locked in. Main character energy.</div></div>
+    <div class="btncol"><button class="next go" id="again">🔁 Study this deck again</button><button class="next" id="back">Back to flashcards</button></div>`;
+  sfx('win'); confetti();
+  const d = FC.d;
+  document.getElementById('again').onclick = () => { d.cards.forEach(c => { delete S.fc[c.id]; }); save(); studyDeck(d); };
+  document.getElementById('back').onclick = flashHome;
+}
+
 /* ---------- cheat sheet ---------- */
 function cheat(){
   window.scrollTo(0, 0);
@@ -981,6 +1174,12 @@ function cheat(){
 /* ---------- keyboard: 1 to 8 pick, Enter = next/check ---------- */
 document.addEventListener('keydown', e => {
   if (e.target.tagName === 'INPUT') return;
+  if (document.getElementById('card')) {
+    if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); flipCard(); }
+    else if (FC && FC.flipped && (e.key === 'ArrowRight' || e.key === '2')) document.getElementById('got').click();
+    else if (FC && FC.flipped && (e.key === 'ArrowLeft' || e.key === '1')) document.getElementById('again').click();
+    return;
+  }
   if (e.key === 'Enter') { const b = document.getElementById('nx') || document.getElementById('chk'); if (b && !b.disabled) { e.preventDefault(); b.click(); } return; }
   const n = parseInt(e.key, 10); if (n >= 1 && n <= 9) { const bs = document.querySelectorAll('#ch .ch'); if (bs[n - 1] && !bs[n - 1].disabled) bs[n - 1].click(); }
 });
