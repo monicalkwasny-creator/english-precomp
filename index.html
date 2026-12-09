@@ -40,12 +40,12 @@ button{font:inherit;-webkit-tap-highlight-color:transparent}
 .kalam{font-family:'Kalam',cursive}
 
 /* hero */
-.hero{background:var(--chalkboard);color:var(--chalk-ink);padding:22px 20px 40px;border-radius:0 0 22px 22px}
-.hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.hero{background:var(--chalkboard);color:var(--chalk-ink);padding:16px 20px 38px;border-radius:0 0 22px 22px}
+.hero-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .hero h1{font-family:'Kalam',cursive;font-weight:700;font-size:2.1rem;line-height:1.05;margin:0}
 .hero .sub{color:#C9CFC5;font-size:.92rem;margin-top:6px}
-.iconbtn{flex:0 0 auto;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:var(--chalk-ink);border-radius:999px;padding:7px 12px;font-size:.82rem;font-weight:700;cursor:pointer;white-space:nowrap}
-.statrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.iconbtn.snd{font-size:1.05rem;padding:6px 10px}.iconbtn{flex:0 0 auto;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:var(--chalk-ink);border-radius:999px;padding:7px 12px;font-size:.82rem;font-weight:700;cursor:pointer;white-space:nowrap}
+.statrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .badge{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:.82rem;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.1);color:var(--chalk-ink)}
 .badge.hot{background:var(--yellow-line);color:#1d2a23}
 .bigbar{height:12px;background:rgba(255,255,255,.14);border-radius:99px;overflow:hidden;margin-top:12px}
@@ -185,11 +185,11 @@ button.tk:hover{background:var(--yellow-bg)}
 .switch.on .knob{background:var(--good)}
 .switch.on .knob::after{left:21px}
 .bigbtn.quick{background:var(--yellow-bg);border:1px solid var(--yellow-line);grid-column:1/-1;min-height:70px}
-.bigbtn.retest{background:var(--red-bg);border:1px solid var(--red);grid-column:1/-1;min-height:64px}
+.bigbtn.retest{background:var(--red-bg);border:1px solid var(--red);grid-column:1/-1;min-height:64px}.bigbtn.retest.empty{background:var(--card);border:1px dashed var(--rule);box-shadow:none;cursor:default}.bigbtn.retest.empty b{color:var(--ink-soft)}
 .confetti{position:fixed;top:-20px;width:10px;height:14px;border-radius:2px;z-index:30;pointer-events:none;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 @media (prefers-reduced-motion:reduce){.confetti{display:none}.toast{animation:none}.fc{transition:none}}
-@media (max-width:420px){.hero h1{font-size:1.8rem}.actions{grid-template-columns:1fr 1fr}}
+@media (max-width:420px){.hero h1{font-size:1.7rem}.actions{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -777,8 +777,8 @@ function home(){
   app.innerHTML = `
   <div class="hero">
     <div class="hero-top">
-      <div><h1>English Pre-Comp Study</h1><div class="sub">6th Grade · Pre-Comprehensive Exam · ${total} questions</div></div>
-      <button class="iconbtn" id="snd" aria-label="Sound on or off">${S.sound ? '🔊 Sound' : '🔇 Muted'}</button>
+      <div><h1>English Pre&#8209;Comp Study</h1></div>
+      <button class="iconbtn snd" id="snd" aria-label="${S.sound ? 'Sound is on. Tap to mute' : 'Sound is off. Tap to turn on'}" title="${S.sound ? 'Sound on' : 'Muted'}">${S.sound ? '🔊' : '🔇'}</button>
     </div>
     <div class="statrow">
       <span class="badge">✅ ${m} mastered</span>
@@ -789,7 +789,7 @@ function home(){
   </div>
   <div class="actions">
     <button class="bigbtn quick" id="quick"><b>⚡ Quick 20: my weak spots</b><small>${misses ? 'Starts with the ' + misses + ' question' + (misses === 1 ? '' : 's') + ' you missed' : 'No misses yet, so 20 to warm up'}</small></button>
-    ${misses ? `<button class="bigbtn retest" id="retest"><b>🎯 Retest my misses (${misses})</b><small>Every question you've missed. Each one drops off when you get it right.</small></button>` : ''}
+    <button class="bigbtn retest${misses ? '' : ' empty'}" id="retest"${misses ? '' : ' disabled'}><b>🎯 Retest my misses${misses ? ' (' + misses + ')' : ''}</b><small>${misses ? "Every question you've missed. Each one drops off when you get it right." : 'Nothing missed yet. Any question you miss shows up here.'}</small></button>
     <button class="bigbtn miss" id="cards"><b>🃏 Flashcards</b><small>${known ? known + ' cards known' : 'Tap to flip'}</small></button>
     <button class="bigbtn miss" id="mix"><b>🎲 Mix it up</b><small>20 random questions</small></button>
   </div>
@@ -812,7 +812,7 @@ function home(){
   document.getElementById('snd').onclick = () => { S.sound = !S.sound; save(); if (S.sound) sfx('ok'); home(); };
   document.getElementById('mix').onclick = () => start(shuffle(Q).slice(0, 20), 'Mix it up', null);
   document.getElementById('quick').onclick = quick20;
-  const rt = document.getElementById('retest'); if (rt) rt.onclick = () => start(shuffle(Q.filter(q => S.p[q.id] && !S.p[q.id].ok)), 'Retest my misses', null);
+  const rt = document.getElementById('retest'); if (rt && misses) rt.onclick = () => start(shuffle(Q.filter(q => S.p[q.id] && !S.p[q.id].ok)), 'Retest my misses', null);
   document.getElementById('cards').onclick = flashHome;
   document.getElementById('cheat').onclick = cheat;
   weakCard();
