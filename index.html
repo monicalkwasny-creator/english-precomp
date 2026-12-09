@@ -50,7 +50,7 @@ button{font:inherit;-webkit-tap-highlight-color:transparent}
 .badge.hot{background:var(--yellow-line);color:#1d2a23}
 .bigbar{height:12px;background:rgba(255,255,255,.14);border-radius:99px;overflow:hidden;margin-top:12px}
 .bigbar i{display:block;height:100%;background:var(--yellow-line);border-radius:99px;transition:width .4s}
-.bartext{font-size:.8rem;color:#C9CFC5;margin-top:5px}
+.bartext{font-size:.8rem;color:#C9CFC5}.barrow{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px}.herobtn{flex:0 0 auto;border:none;border-radius:999px;padding:7px 13px;font-weight:800;font-size:.85rem;background:#C73A24;color:#fff;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25)}.herobtn.empty{background:rgba(255,255,255,.08);color:#A9B0A4;border:1px dashed rgba(255,255,255,.3);box-shadow:none;cursor:default;font-weight:700}
 
 .actions{margin:-24px 16px 0;display:grid;grid-template-columns:1fr 1fr;gap:10px;position:relative}
 .bigbtn{border:none;border-radius:16px;padding:14px;cursor:pointer;text-align:left;box-shadow:0 6px 18px var(--shadow);display:flex;flex-direction:column;gap:3px;min-height:78px;color:var(--ink)}
@@ -61,9 +61,9 @@ button{font:inherit;-webkit-tap-highlight-color:transparent}
 .bigbtn:disabled{opacity:.55;cursor:default}
 .bigbtn:not(:disabled):active{transform:scale(.98)}
 
-section{padding:24px 16px 0}
+section{padding:24px 16px 0}.unitsec{padding-top:18px}
 h2{font-family:'Kalam',cursive;font-weight:700;font-size:1.3rem;margin:0 0 10px}
-.unit{display:grid;grid-template-columns:42px 1fr auto;gap:12px;align-items:center;width:100%;text-align:left;color:var(--ink);background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:12px 14px;margin-bottom:8px;cursor:pointer}
+.unit{display:grid;grid-template-columns:42px 1fr auto;gap:12px;align-items:center;width:100%;text-align:left;color:var(--ink);background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:10px 13px;margin-bottom:7px;cursor:pointer}
 .unit:hover{border-color:var(--yellow-line)}
 .unit .ic{font-size:1.6rem;text-align:center}
 .unit .nm{font-weight:800;font-size:1rem;line-height:1.2}
@@ -153,7 +153,7 @@ button.tk:hover{background:var(--yellow-bg)}
 .unit .pct.good{color:var(--good)}
 .unit .pct.mid{color:var(--yellow)}
 .unit .pct.low{color:var(--red)}
-.weak{background:var(--card);border:1px solid var(--rule);border-radius:16px;margin:0 16px 16px;padding:14px 10px 8px}
+.weak{margin:16px 16px 0}.weakhd{font-weight:800;font-size:.95rem;margin:0 0 8px}.weakhd small{font-weight:600;font-size:.8rem;color:var(--ink-soft);margin-left:4px}#weakrows{display:flex;flex-wrap:wrap;gap:8px}.wchip{text-align:left;display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--rule);border-radius:999px;padding:7px 13px;color:var(--ink);font-weight:700;font-size:.88rem;cursor:pointer}.wchip:hover{border-color:var(--yellow-line)}.wchip b{font-family:'JetBrains Mono',monospace;font-size:.8rem}.wchip b.low{color:var(--red)}.wchip b.mid{color:var(--yellow)}
 .weak .unit{border-color:var(--rule);background:var(--paper);margin-bottom:8px;padding:10px 12px;grid-template-columns:32px 1fr auto;gap:10px}
 .weak .unit .pct{white-space:nowrap}
 .weak .allgood{color:var(--ink-soft);margin:0 0 8px}
@@ -184,12 +184,12 @@ button.tk:hover{background:var(--yellow-bg)}
 .switch .knob::after{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .2s}
 .switch.on .knob{background:var(--good)}
 .switch.on .knob::after{left:21px}
-.bigbtn.quick{background:var(--yellow-bg);border:1px solid var(--yellow-line);grid-column:1/-1;min-height:70px}
-.bigbtn.retest{background:var(--red-bg);border:1px solid var(--red);grid-column:1/-1;min-height:64px}.bigbtn.retest.empty{background:var(--card);border:1px dashed var(--rule);box-shadow:none;cursor:default}.bigbtn.retest.empty b{color:var(--ink-soft)}
+.bigbtn.quick{background:var(--yellow-bg);border:1px solid var(--yellow-line)}
+.bigbtn.retest{background:var(--red-bg);border:1px solid var(--red)}.actions .bigbtn{min-height:0;padding:11px 13px}.actions .bigbtn{flex-direction:row;align-items:center;text-align:left;gap:10px}.actions .bigbtn .em{font-size:1.5rem;line-height:1;flex:0 0 auto}.actions .bigbtn .tx{display:flex;flex-direction:column;gap:1px;min-width:0}.actions .bigbtn b{white-space:nowrap}.actions .bigbtn.quick{grid-column:1/-1;padding:13px 16px;gap:14px}.actions .bigbtn.quick .em{width:42px;height:42px;border-radius:50%;background:var(--yellow-line);color:#1d2a23;display:grid;place-items:center;font-size:1.05rem;padding-left:3px}.actions .bigbtn.quick b{font-size:1.2rem}.unithd{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.unithd .boardlink{display:inline;margin:0;font-size:.88rem;white-space:nowrap}.bigbtn.retest.empty{background:var(--card);border:1px dashed var(--rule);box-shadow:none;cursor:default}.bigbtn.retest.empty b{color:var(--ink-soft)}
 .confetti{position:fixed;top:-20px;width:10px;height:14px;border-radius:2px;z-index:30;pointer-events:none;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 @media (prefers-reduced-motion:reduce){.confetti{display:none}.toast{animation:none}.fc{transition:none}}
-@media (max-width:420px){.hero h1{font-size:1.7rem}.actions{grid-template-columns:1fr 1fr}}
+@media (max-width:420px){.hero h1{font-size:1.7rem}.actions{gap:8px}.actions .bigbtn{padding:10px 12px}.actions .bigbtn.quick{padding:12px 14px}}
 </style>
 </head>
 <body>
@@ -785,16 +785,15 @@ function home(){
       ${S.bestStreak ? `<span class="badge hot">🔥 Best streak ${S.bestStreak}</span>` : ''}
     </div>
     <div class="bigbar"><i style="width:${pct}%"></i></div>
-    <div class="bartext">${pct}% of the study guide locked in</div>
+    <div class="barrow"><div class="bartext">${pct}% locked in</div><button class="herobtn${misses ? '' : ' empty'}" id="retest"${misses ? '' : ' disabled'}>${misses ? '🎯 Crush ' + misses + ' miss' + (misses === 1 ? '' : 'es') : '🎯 No misses yet'}</button></div>
   </div>
   <div class="actions">
-    <button class="bigbtn quick" id="quick"><b>⚡ Quick 20: my weak spots</b><small>${misses ? 'Starts with the ' + misses + ' question' + (misses === 1 ? '' : 's') + ' you missed' : 'No misses yet, so 20 to warm up'}</small></button>
-    <button class="bigbtn retest${misses ? '' : ' empty'}" id="retest"${misses ? '' : ' disabled'}><b>🎯 Retest my misses${misses ? ' (' + misses + ')' : ''}</b><small>${misses ? "Every question you've missed. Each one drops off when you get it right." : 'Nothing missed yet. Any question you miss shows up here.'}</small></button>
-    <button class="bigbtn miss" id="cards"><b>🃏 Flashcards</b><small>${known ? known + ' cards known' : 'Tap to flip'}</small></button>
-    <button class="bigbtn miss" id="mix"><b>🎲 Mix it up</b><small>20 random questions</small></button>
+    <button class="bigbtn quick" id="quick"><span class="em">▶&#xFE0E;</span><span class="tx"><b>Start: Quick 20</b><small>${misses ? 'Your misses and weak spots first' : '20 questions to warm up'}</small></span></button>
+    <button class="bigbtn miss" id="cards"><span class="em">🃏</span><span class="tx"><b>Flashcards</b><small>${known ? known + ' known' : 'Tap to flip'}</small></span></button>
+    <button class="bigbtn miss" id="mix"><span class="em">🎲</span><span class="tx"><b>Mix it up</b><small>20 random</small></span></button>
   </div>
   <div class="weak" id="weak"></div>
-  <section><h2>Pick a unit</h2><div id="units"></div>
+  <section class="unitsec"><div class="unithd"><h2>Pick a unit</h2>${Object.keys(S.p).length ? '<button class="linkbtn boardlink" id="board">📊 My scoreboard</button>' : ''}</div><div id="units"></div>
     <button class="unit" id="cheat"><span class="ic">📒</span><span><span class="nm">Cheat sheet</span><span class="meta" style="display:block">All the key terms with examples</span></span><span class="pct">›</span></button>
   </section>
   <footer>Every answer comes from the 6th Grade Pre-Comp Study Guide answer key. Item numbers match the paper guide.<br>
@@ -812,10 +811,11 @@ function home(){
   document.getElementById('snd').onclick = () => { S.sound = !S.sound; save(); if (S.sound) sfx('ok'); home(); };
   document.getElementById('mix').onclick = () => start(shuffle(Q).slice(0, 20), 'Mix it up', null);
   document.getElementById('quick').onclick = quick20;
-  const rt = document.getElementById('retest'); if (rt && misses) rt.onclick = () => start(shuffle(Q.filter(q => S.p[q.id] && !S.p[q.id].ok)), 'Retest my misses', null);
+  const rt = document.getElementById('retest'); if (rt && misses) rt.onclick = () => start(shuffle(Q.filter(q => S.p[q.id] && !S.p[q.id].ok)), 'Crush your misses', null);
   document.getElementById('cards').onclick = flashHome;
   document.getElementById('cheat').onclick = cheat;
   weakCard();
+  const bd = document.getElementById('board'); if (bd) bd.onclick = board;
   document.getElementById('reset').onclick = () => { if (confirm('Reset all progress on this device?')) { S.p = {}; S.best = {}; S.bestStreak = 0; S.fc = {}; save(); home(); } };
 }
 
@@ -1053,14 +1053,11 @@ function statRow(st, right, short){
 }
 function weakCard(){
   const box = document.getElementById('weak'); if (!box) return;
-  const tried = UNITS.map(unitStat).filter(st => st.n);
-  if (!tried.length) { box.remove(); return; }
-  const weak = tried.filter(st => st.n >= 3 && st.acc < 85).sort((a, b) => a.acc - b.acc).slice(0, 3);
-  box.innerHTML = `<h2>🎯 Work on these</h2>${weak.length ? '' : '<p class="allgood">Nothing under 85% right now. Clean. 😎</p>'}<div id="weakrows"></div>
-    <button class="linkbtn boardlink" id="board">📊 See my full scoreboard</button>`;
+  const weak = UNITS.map(unitStat).filter(st => st.n >= 3 && st.acc < 85).sort((a, b) => a.acc - b.acc).slice(0, 3);
+  if (!weak.length) { box.remove(); return; }
+  box.innerHTML = `<div class="weakhd">🎯 Work on these <small>Tap one to fix it</small></div><div id="weakrows"></div>`;
   const rows = document.getElementById('weakrows');
-  weak.forEach(st => rows.appendChild(statRow(st, 'Fix it ›', true)));
-  document.getElementById('board').onclick = board;
+  weak.forEach(st => { const b = document.createElement('button'); b.className = 'wchip'; b.innerHTML = `<span>${st.u.icon} ${st.u.name}</span><b class="${level(st.acc)}">${st.acc}%</b>`; b.onclick = () => practiceUnit(st); rows.appendChild(b); });
 }
 function board(){
   window.scrollTo(0, 0);
